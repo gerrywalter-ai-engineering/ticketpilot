@@ -1,0 +1,174 @@
+# LLM-Gateway-Konfiguration für TicketPilot.
+#
+# providers: wie ein Anbieter erreicht wird (alle sprechen das OpenAI-Protokoll).
+# models:    konkrete Modelle mit Fähigkeiten und Preisen.
+# profiles:  pro Rolle eine Fallback-Kette (von links nach rechts).
+#
+# Modell-IDs und Preise vor dem ersten produktiven Lauf gegen die aktuelle
+# OpenAI-Modellliste prüfen. Preise in USD pro 1 Mio. Tokens.
+
+providers:
+  openai:
+    kind: openai
+    base_url: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY
+    network: cloud
+
+  openrouter:
+    kind: openrouter
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    network: cloud
+    # Nur OpenAI als Upstream, keine Anbieter mit Datenspeicherung.
+    provider_preferences:
+      only: [openai]
+      data_collection: deny
+      allow_fallbacks: false
+
+  ollama:
+    kind: ollama
+    base_url: http://127.0.0.1:11434/v1
+    base_url_env: OLLAMA_BASE_URL
+    network: local
+
+  # lizard-llm Community Edition: zwei Engines, beide OpenAI-kompatibel.
+  lizard:
+    kind: lizard
+    base_url: http://127.0.0.1:8013/v1
+    base_url_env: LIZARD_BASE_URL
+    network: local
+
+  lizard_caterpillar:
+    kind: lizard
+    base_url: http://127.0.0.1:8014/v1
+    base_url_env: LIZARD_CATERPILLAR_BASE_URL
+    network: local
+
+models:
+  # --- OpenAI (primär online) ---
+  gpt-large:
+    provider: openai
+    model: gpt-5
+    supports_tools: true
+    structured: json_schema
+    supports_temperature: false   # Reasoning-Modelle akzeptieren nur die Standard-Temperatur
+    supports_vision: true
+    context_window: 400000
+    price_in: 1.25
+    price_out: 10.0
+
+  gpt-mini:
+    provider: openai
+    model: gpt-5-mini
+    supports_tools: true
+    structured: json_schema
+    supports_temperature: false
+    supports_vision: true
+    context_window: 400000
+    price_in: 0.25
+    price_out: 2.0
+
+  oai-embed-small:
+    provider: openai
+    model: text-embedding-3-small
+    kind: embedding
+    price_in: 0.02
+
+  # --- OpenRouter (Fallback online, nur OpenAI-Modelle) ---
+  or-gpt-large:
+    provider: openrouter
+    model: openai/gpt-5
+    supports_tools: true
+    structured: json_schema
+    supports_temperature: false
+    supports_vision: true
+    context_window: 400000
+    price_in: 1.25
+    price_out: 10.0
+
+  or-gpt-mini:
+    provider: openrouter
+    model: openai/gpt-5-mini
+    supports_tools: true
+    structured: json_schema
+    supports_temperature: false
+    supports_vision: true
+    context_window: 400000
+    price_in: 0.25
+    price_out: 2.0
+
+  # --- Ollama (offline) ---
+  ollama-small:
+    provider: ollama
+    model: qwen2.5:1.5b
+    model_env: OLLAMA_SMALL_MODEL
+    supports_tools: true
+    structured: json_object
+    context_window: 32768
+
+  ollama-tools:
+    provider: ollama
+    model: qwen2.5:7b
+    model_env: OLLAMA_AGENT_MODEL
+    supports_tools: true
+    structured: json_object
+    context_window: 32768
+
+  ollama-embed:
+    provider: ollama
+    model: nomic-embed-text
+    model_env: OLLAMA_EMBED_MODEL
+    kind: embedding
+
+  # --- lizard-llm (offline) ---
+  # Fähigkeiten konservativ gesetzt, bis die Contract-Tests sie bestätigen:
+  # Tool-Calling wird emuliert, strukturierte Ausgabe per Prompt + Validierung.
+  lizard-default:
+    provider: lizard
+    model: default
+    model_env: LIZARD_MODEL
+    supports_tools: false
+    structured: prompt
+    context_window: 8192
+
+  lizard-caterpillar:
+    provider: lizard_caterpillar
+    model: default
+    model_env: LIZARD_CATERPILLAR_MODEL
+    supports_tools: false
+    structured: prompt
+    context_window: 8192
+
+profiles:
+  cloud:
+    offline: false
+    roles:
+      triage: [gpt-mini, or-gpt-mini]
+      agent: [gpt-large, or-gpt-large]
+      judge: [gpt-large, or-gpt-large]
+      embedding: [oai-embed-small]
+
+  offline:
+    offline: true
+    roles:
+      triage: [ollama-small, lizard-default, lizard-caterpillar]
+      agent: [lizard-default, lizard-caterpillar, ollama-tools]
+      judge: [ollama-tools, lizard-default]
+      embedding: [ollama-embed]
+
+  hybrid:
+    offline: false
+    roles:
+      triage: [ollama-small, lizard-default]
+      agent: [gpt-large, or-gpt-large, lizard-default, ollama-tools]
+      judge: [gpt-large, or-gpt-large]
+      embedding: [ollama-embed]
+
+defaults:
+  timeout_s: 60
+  retries: 2            # Wiederholungen pro Modell bei Timeout/429/5xx
+  backoff_base_s: 0.5
+  circuit_breaker:
+    failure_threshold: 3
+    window_s: 60
+    cooldown_s: 30
