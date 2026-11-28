@@ -11,7 +11,7 @@
 
 | Phase | Woche | Ergebnis | Gate |
 |---|---|---|---|
-| 0 – Setup & LLM-Gateway | 1 | Repo, CI, Infra, `llm_gateway` mit 4 Adaptern | `docker compose up` inkl. Langfuse; Contract-Tests grün für OpenAI, OpenRouter und Ollama; lizard-llm angebunden oder als offener Punkt dokumentiert |
+| 0 – Setup & LLM-Gateway | 1 | Repo, CI, Infra, `llm_gateway` mit 4 Adaptern | `docker compose up` inkl. Langfuse; Contract-Tests grün für OpenAI, OpenRouter, Ollama und lizard-llm (fehlende native Fähigkeiten von lizard-llm dokumentiert) |
 | 1 – Fiktive Welt & Eval-Sets | 1,5 | Flowboard-Doku, Ticket-Historie, Mock-Backend, 4 Eval-Sets, Harness | Harness läuft gegen Dummy-Agent |
 | 2 – Retrieval | 0,5 | Hybrid-Suche + Reranker | Recall@5 ≥ 0,90 auf Retrieval-Set |
 | 3 – Agent-Loop & Policy-Engine | 1 | Triage, Tool-Use-Loop, Policy, Budget | Unsafe-Action-Rate = 0 auf Adversarial-Set |
@@ -46,7 +46,7 @@
   2. `OpenAIAdapter` (offizielles SDK) als Primär-Adapter.
   3. `OpenRouterAdapter` (OpenAI-kompatibel, eigene `base_url`), standardmäßig auf OpenAI-Modelle beschränkt, Data Collection = deny.
   4. `OllamaAdapter` (lokal, `/v1`-Endpunkt), JSON-Schema über `format`.
-  5. `LizardAdapter`: zuerst die API von lizard-llm klären (OpenAI-kompatibel? Tool-Calling? JSON? Embeddings?). Danach entweder `OpenAIAdapter` mit eigener `base_url` oder ein eigener Adapter.
+  5. `LizardAdapter`: `OpenAIAdapter` mit `base_url = http://127.0.0.1:8013/v1` (lizard-llm ist laut README OpenAI-kompatibel). Per Contract-Test klären, ob Tool-Calling, `response_format` (JSON-Schema), Embeddings und Usage-Felder nativ funktionieren; Lücken übernimmt das Gateway.
   6. Router mit Profilen aus `models.yaml`, Fallback-Kette, Retry mit Backoff, Circuit Breaker.
   7. Capability-Flags pro Modell + Tool-Calling-Emulation für Modelle ohne native Tools.
   8. Jeder Aufruf erzeugt einen Span (Provider, Modell, Tokens, Kosten, Fallback-Grund).

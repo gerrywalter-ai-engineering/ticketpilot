@@ -162,9 +162,9 @@ class LLMResponse:
 | `OpenAIAdapter` | offizielles `openai`-SDK, Key aus `OPENAI_API_KEY` | **Primär online** |
 | `OpenRouterAdapter` | OpenAI-kompatible API (`https://openrouter.ai/api/v1`), Key aus `OPENROUTER_API_KEY` | **Fallback online.** Standardmäßig auf OpenAI-Modelle über OpenRouter beschränkt. Weitere Fallback-Modelle nur per Config-Freigabe |
 | `OllamaAdapter` | lokaler Ollama-Server (`http://localhost:11434`), OpenAI-kompatibler `/v1`-Endpunkt, JSON-Schema über `format` | **Offline** |
-| `LizardAdapter` | lizard-llm (eigenes Programm) | **Offline** |
+| `LizardAdapter` | [lizard-llm](https://github.com/gerrywalter-ai-engineering/lizard-llm-community) (eigenes Programm), OpenAI-kompatibel unter `http://127.0.0.1:8013/v1` (Engine caterpillar: Port 8014) | **Offline** |
 
-**lizard-llm (noch zu klären):** API-Format (OpenAI-kompatibel oder eigenes Format), Tool-Calling, JSON-Schema-Ausgabe, Embeddings und Streaming. Ist die API OpenAI-kompatibel, ist `LizardAdapter` nur `OpenAIAdapter` mit eigener `base_url`. Sonst wird ein schlanker eigener Adapter gebaut. Der Contract-Test-Satz (s. u.) legt fest, was lizard-llm mindestens können muss.
+**lizard-llm:** Laut README spricht die lokale API OpenAI (`/v1/chat/completions`, `/v1/responses`, `/v1/models`) und Ollama (`/api/chat`). Darum ist `LizardAdapter` im Kern `OpenAIAdapter` mit `base_url = LIZARD_BASE_URL` und Dummy-Key. **Noch zu prüfen:** Tool-Calling (`tools` im Request), JSON-Schema-Ausgabe (`response_format`), Embeddings (`/v1/embeddings` steht nicht in der README) und Usage-Felder. Was fehlt, übernimmt das Gateway: Tool-Calling-Emulation, JSON-Validierung mit Retry, Embeddings über Ollama. Der Contract-Test-Satz (s. u.) zeigt, was lizard-llm nativ kann. Fehlende Fähigkeiten sind gleichzeitig konkrete Feature-Ideen für lizard-llm.
 
 ### Profile
 ```yaml
