@@ -5,18 +5,18 @@ category: sso_security
 updated: 2026-10-12
 plans: [business, enterprise]
 ---
-Single Sign-On (SAML 2.0 und OpenID Connect) ist im **Business- und Enterprise-Plan** enthalten. Im Free- und Team-Plan ist SSO nicht verfügbar. Ein Upgrade auf Business ist jederzeit möglich (siehe „Plan wechseln").
+Single Sign-On (SAML 2.0 und OpenID Connect) ist im **Business- und Enterprise-Plan** enthalten. Im Free- und Team-Plan ist SSO nicht verfügbar. Ein Upgrade auf Business ist jederzeit möglich (siehe „Plan wechseln“).
 
 ## Voraussetzungen
 - Business- oder Enterprise-Plan
 - Admin-Rechte im Workspace
-- eine verifizierte Firmen-Domain (siehe „Domain verifizieren")
+- eine verifizierte Firmen-Domain (siehe „Domain verifizieren“)
 
 ## Einrichtung
 Einstellungen → Sicherheit → Single Sign-On → Anbieter wählen. Tragen Sie die Metadaten-URL Ihres Identitätsanbieters ein und laden Sie das Flowboard-Zertifikat dort hoch.
 
 ## Testen
-Aktivieren Sie zuerst „Testmodus". Admins können sich dann weiterhin mit Passwort anmelden, falls die Konfiguration fehlerhaft ist.
+Aktivieren Sie zuerst „Testmodus“. Admins können sich dann weiterhin mit Passwort anmelden, falls die Konfiguration fehlerhaft ist.
 
 ---
 id: kb-sso-02
@@ -28,7 +28,7 @@ plans: [business, enterprise]
 Voraussetzung ist der Business- oder Enterprise-Plan.
 
 ## In Entra ID
-Unternehmensanwendungen → Neue Anwendung → „Flowboard" aus der Galerie. Unter „Einmaliges Anmelden" SAML wählen und die Antwort-URL `https://app.flowboard.example/sso/saml/acs` eintragen.
+Unternehmensanwendungen → Neue Anwendung → „Flowboard“ aus der Galerie. Unter „Einmaliges Anmelden“ SAML wählen und die Antwort-URL `https://app.flowboard.example/sso/saml/acs` eintragen.
 
 ## In Flowboard
 Einstellungen → Sicherheit → Single Sign-On → Microsoft Entra ID. Die Verbundmetadaten-URL aus Entra ID einfügen.
@@ -101,7 +101,7 @@ category: sso_security
 updated: 2026-08-08
 ---
 ## Sofortmaßnahmen
-Ändern Sie Ihr Passwort, aktivieren Sie 2FA und melden Sie unter Profil → Sicherheit → „Alle Sitzungen beenden" alle Geräte ab.
+Ändern Sie Ihr Passwort, aktivieren Sie 2FA und melden Sie unter Profil → Sicherheit → „Alle Sitzungen beenden“ alle Geräte ab.
 
 ## Melden
 Schreiben Sie an security@flowboard.example. Teilen Sie niemals Passwörter oder Wiederherstellungscodes mit dem Support. Flowboard fragt nie danach.

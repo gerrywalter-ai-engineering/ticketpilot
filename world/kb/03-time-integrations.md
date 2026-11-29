@@ -6,7 +6,7 @@ updated: 2026-07-01
 plans: [team, business, enterprise]
 ---
 ## Timer
-In jeder Karte „Zeit starten". Es läuft immer nur ein Timer pro Person. Ein neuer Timer stoppt den vorherigen automatisch.
+In jeder Karte „Zeit starten“. Es läuft immer nur ein Timer pro Person. Ein neuer Timer stoppt den vorherigen automatisch.
 
 ## Verfügbarkeit
 Zeiterfassung ist ab dem Team-Plan enthalten. Im Free-Plan ist sie nicht verfügbar.
@@ -19,7 +19,7 @@ updated: 2026-07-01
 plans: [team, business, enterprise]
 ---
 ## Manuell erfassen
-Karte → Zeit → „+ Eintrag" mit Datum, Dauer und Notiz.
+Karte → Zeit → „+ Eintrag“ mit Datum, Dauer und Notiz.
 
 ## Korrigieren
 Eigene Einträge lassen sich 30 Tage lang bearbeiten. Admins können alle Einträge jederzeit ändern.
@@ -70,7 +70,7 @@ plans: [team, business, enterprise]
 Integrationen sind ab dem Team-Plan enthalten. Verfügbar sind Slack, Microsoft Teams, Google Drive, GitHub, GitLab, Google Kalender, Outlook-Kalender und Zapier.
 
 ## Einrichten
-Einstellungen → Integrationen → gewünschten Dienst wählen → „Verbinden". Nur Admins können Integrationen für den Workspace einrichten.
+Einstellungen → Integrationen → gewünschten Dienst wählen → „Verbinden“. Nur Admins können Integrationen für den Workspace einrichten.
 
 ---
 id: kb-int-02
@@ -80,7 +80,7 @@ updated: 2026-08-20
 plans: [team, business, enterprise]
 ---
 ## Verbinden
-Einstellungen → Integrationen → Slack → „Verbinden" und den Zugriff in Slack bestätigen.
+Einstellungen → Integrationen → Slack → „Verbinden“ und den Zugriff in Slack bestätigen.
 
 ## Benachrichtigungen pro Projekt
 Im Projekt → Einstellungen → Slack einen Kanal wählen. Neue Karten, Kommentare und erledigte Aufgaben werden dort gepostet.
@@ -112,7 +112,7 @@ plans: [team, business, enterprise]
 Einstellungen → Integrationen → GitHub bzw. GitLab, Repositories auswählen.
 
 ## Automatik
-Erwähnt ein Commit oder Pull Request die Kartennummer (z. B. `FB-123`), erscheint er in der Karte. Ein gemergter Pull Request mit „fixes FB-123" verschiebt die Karte nach „Erledigt".
+Erwähnt ein Commit oder Pull Request die Kartennummer (z. B. `FB-123`), erscheint er in der Karte. Ein gemergter Pull Request mit „fixes FB-123“ verschiebt die Karte nach „Erledigt“.
 
 ---
 id: kb-int-05
@@ -158,4 +158,4 @@ updated: 2026-03-09
 plans: [team, business, enterprise]
 ---
 ## Anhängen
-In der Karte „Anhang" → Google Drive. Die Datei wird verlinkt, nicht kopiert. Zugriffsrechte richten sich nach Google Drive.
+In der Karte „Anhang“ → Google Drive. Die Datei wird verlinkt, nicht kopiert. Zugriffsrechte richten sich nach Google Drive.

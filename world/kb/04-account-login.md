@@ -5,7 +5,7 @@ category: login_access
 updated: 2026-09-15
 ---
 ## Link anfordern
-Auf der Anmeldeseite „Passwort vergessen?" wählen und die E-Mail-Adresse des Kontos eingeben. Sie erhalten einen Link zum Zurücksetzen.
+Auf der Anmeldeseite „Passwort vergessen?“ wählen und die E-Mail-Adresse des Kontos eingeben. Sie erhalten einen Link zum Zurücksetzen.
 
 ## Der Link kommt nicht an
 - Prüfen Sie den Spam- bzw. Junk-Ordner.
@@ -68,13 +68,13 @@ category: account_change
 updated: 2026-08-14
 ---
 ## Entfernen
-Einstellungen → Mitglieder → „…" neben dem Mitglied → Entfernen. Aufgaben bleiben erhalten und werden als „ohne Zuständigkeit" markiert.
+Einstellungen → Mitglieder → „…“ neben dem Mitglied → Entfernen. Aufgaben bleiben erhalten und werden als „ohne Zuständigkeit“ markiert.
 
 ## Platz freigeben
 Der Platz wird zum nächsten Abrechnungszeitraum frei. Für den laufenden Zeitraum gibt es keine anteilige Gutschrift.
 
 ## Rolle ändern
-Im selben Menü „Rolle ändern" (Admin, Mitglied). Es muss immer mindestens ein Admin im Workspace bleiben.
+Im selben Menü „Rolle ändern“ (Admin, Mitglied). Es muss immer mindestens ein Admin im Workspace bleiben.
 
 ---
 id: kb-login-06
@@ -110,7 +110,7 @@ category: login_access
 updated: 2026-03-30
 ---
 ## Social Login
-Auf der Anmeldeseite „Mit Google anmelden" oder „Mit Microsoft anmelden". Die E-Mail-Adresse muss zur Flowboard-Kontoadresse passen.
+Auf der Anmeldeseite „Mit Google anmelden“ oder „Mit Microsoft anmelden“. Die E-Mail-Adresse muss zur Flowboard-Kontoadresse passen.
 
 ## Unterschied zu SSO
-Social Login ist für alle Pläne verfügbar und betrifft nur einzelne Personen. Unternehmensweites Single Sign-On mit zentraler Verwaltung gibt es ab dem Business-Plan (siehe „Single Sign-On einrichten").
+Social Login ist für alle Pläne verfügbar und betrifft nur einzelne Personen. Unternehmensweites Single Sign-On mit zentraler Verwaltung gibt es ab dem Business-Plan (siehe „Single Sign-On einrichten“).

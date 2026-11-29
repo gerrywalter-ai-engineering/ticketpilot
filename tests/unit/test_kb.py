@@ -113,3 +113,11 @@ def test_invoice_payment_only_for_business_and_up() -> None:
     f, body = load_facts(), by_id()["kb-billing-01"].body
     assert "Kauf auf Rechnung – nur Business und Enterprise" in body  # noqa: RUF001 (wie im Artikel)
     assert f"innerhalb von {f.billing['invoice_payment_terms_days']} Tagen" in body
+
+
+@pytest.mark.parametrize("article", KB, ids=lambda a: a.id)
+def test_german_quotes_are_paired(article: Article) -> None:
+    """„…“ statt „…": Ein gerades " im Text bricht das JSON, wenn ein Modell zitiert."""
+    for line in article.body.splitlines():
+        assert line.count("„") == line.count("“"), f"{article.id}: {line[:80]}"
+        assert not re.search(r'„[^“\n]*"', line), f"{article.id}: {line[:80]}"

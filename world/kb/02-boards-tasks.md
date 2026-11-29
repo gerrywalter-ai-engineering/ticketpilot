@@ -5,10 +5,10 @@ category: boards_tasks
 updated: 2026-05-20
 ---
 ## Neues Board
-Im Projekt „+ Board" wählen. Standardspalten sind „Offen", „In Arbeit" und „Erledigt".
+Im Projekt „+ Board“ wählen. Standardspalten sind „Offen“, „In Arbeit“ und „Erledigt“.
 
 ## Spalten bearbeiten
-Spaltentitel anklicken zum Umbenennen, per Drag & Drop umsortieren. Über „…" können Sie ein WIP-Limit (maximale Karten pro Spalte) festlegen.
+Spaltentitel anklicken zum Umbenennen, per Drag & Drop umsortieren. Über „…“ können Sie ein WIP-Limit (maximale Karten pro Spalte) festlegen.
 
 ---
 id: kb-boards-02
@@ -17,10 +17,10 @@ category: boards_tasks
 updated: 2026-05-20
 ---
 ## Aufgabe anlegen
-„+ Karte" unter einer Spalte oder Tastenkürzel `N`.
+„+ Karte“ unter einer Spalte oder Tastenkürzel `N`.
 
 ## Zuweisen und Fälligkeit
-In der Karte „Zuständig" wählen (mehrere Personen möglich) und ein Fälligkeitsdatum setzen. Zuständige erhalten eine Benachrichtigung.
+In der Karte „Zuständig“ wählen (mehrere Personen möglich) und ein Fälligkeitsdatum setzen. Zuständige erhalten eine Benachrichtigung.
 
 ## Unteraufgaben
 Checklisten in der Karte anlegen. Der Fortschritt wird auf der Karte angezeigt.
@@ -44,13 +44,13 @@ category: boards_tasks
 updated: 2026-10-05
 ---
 ## CSV-Export
-Board öffnen → „…" (oben rechts) → Exportieren → CSV. Enthalten sind Titel, Spalte, Zuständige, Fälligkeit, Labels und erfasste Zeit. Verfügbar in allen Plänen.
+Board öffnen → „…“ (oben rechts) → Exportieren → CSV. Enthalten sind Titel, Spalte, Zuständige, Fälligkeit, Labels und erfasste Zeit. Verfügbar in allen Plänen.
 
 ## PDF-Export
-Board → „…" → Exportieren → PDF. Erzeugt eine druckbare Übersicht der aktuellen Ansicht inklusive Filter. Ab dem Team-Plan.
+Board → „…“ → Exportieren → PDF. Erzeugt eine druckbare Übersicht der aktuellen Ansicht inklusive Filter. Ab dem Team-Plan.
 
 ## Ganzen Workspace exportieren
-Siehe „Datenexport des gesamten Workspaces".
+Siehe „Datenexport des gesamten Workspaces“.
 
 ---
 id: kb-boards-05
@@ -59,7 +59,7 @@ category: boards_tasks
 updated: 2026-04-02
 ---
 ## Labels
-Farbige Labels pro Board, z. B. „Bug", „Kunde A". Mehrere Labels pro Karte möglich.
+Farbige Labels pro Board, z. B. „Bug“, „Kunde A“. Mehrere Labels pro Karte möglich.
 
 ## Filter
 Filtern nach Zuständig, Label, Fälligkeit oder Text. Filter lassen sich als Ansicht speichern und mit dem Team teilen (ab Team-Plan).
@@ -71,13 +71,13 @@ category: boards_tasks
 updated: 2026-01-15
 ---
 ## Archivieren
-Karte → „…" → Archivieren. Archivierte Karten verschwinden vom Board, bleiben aber durchsuchbar.
+Karte → „…“ → Archivieren. Archivierte Karten verschwinden vom Board, bleiben aber durchsuchbar.
 
 ## Wiederherstellen
-Board → „…" → Archiv → Karte wählen → Wiederherstellen.
+Board → „…“ → Archiv → Karte wählen → Wiederherstellen.
 
 ## Endgültig löschen
-Im Archiv „Löschen" wählen. Gelöschte Karten liegen 30 Tage im Papierkorb des Workspaces und werden danach endgültig entfernt.
+Im Archiv „Löschen“ wählen. Gelöschte Karten liegen 30 Tage im Papierkorb des Workspaces und werden danach endgültig entfernt.
 
 ---
 id: kb-boards-07
@@ -86,10 +86,10 @@ category: boards_tasks
 updated: 2026-06-30
 ---
 ## Board-Vorlagen
-Ein bestehendes Board über „…" → Als Vorlage speichern. Vorlagen stehen allen Mitgliedern des Workspaces zur Verfügung.
+Ein bestehendes Board über „…“ → Als Vorlage speichern. Vorlagen stehen allen Mitgliedern des Workspaces zur Verfügung.
 
 ## Wiederkehrende Aufgaben
-In der Karte „Wiederholen" wählen (täglich, wöchentlich, monatlich). Ab dem Team-Plan.
+In der Karte „Wiederholen“ wählen (täglich, wöchentlich, monatlich). Ab dem Team-Plan.
 
 ---
 id: kb-boards-08
@@ -127,4 +127,4 @@ updated: 2026-02-27
 Tastenkürzel `/` öffnet die Suche über alle Projekte, auf die Sie Zugriff haben. Durchsucht Titel, Beschreibungen und Kommentare.
 
 ## Archivierte Karten
-Mit dem Filter „inkl. Archiv" werden auch archivierte Karten gefunden.
+Mit dem Filter „inkl. Archiv“ werden auch archivierte Karten gefunden.

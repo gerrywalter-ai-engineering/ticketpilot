@@ -51,10 +51,10 @@ updated: 2026-07-22
 ## Häufige Ursachen
 - Datei größer als 5.000 Aufgaben
 - CSV nicht in UTF-8 gespeichert (Umlaute werden falsch dargestellt)
-- Pflichtspalte „Titel" fehlt oder ist leer
+- Pflichtspalte „Titel“ fehlt oder ist leer
 
 ## Lösung
-Datei aufteilen, als „CSV UTF-8" speichern und erneut importieren.
+Datei aufteilen, als „CSV UTF-8“ speichern und erneut importieren.
 
 ---
 id: kb-trouble-05
@@ -83,7 +83,7 @@ Läuft ein Timer länger als 12 Stunden, stoppt Flowboard ihn automatisch und ma
 
 ---
 id: kb-trouble-07
-title: Fehlermeldung „Keine Berechtigung"
+title: Fehlermeldung „Keine Berechtigung“
 category: troubleshooting
 updated: 2026-08-14
 ---

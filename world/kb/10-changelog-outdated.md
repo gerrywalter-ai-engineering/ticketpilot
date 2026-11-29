@@ -5,7 +5,7 @@ category: changelog
 updated: 2026-10-01
 ---
 ## Webhooks
-Business-Kunden können eigene Webhooks einrichten (siehe „Zapier und Webhooks").
+Business-Kunden können eigene Webhooks einrichten (siehe „Zapier und Webhooks“).
 
 ## Projekt-Vorlagen
 Ganze Projekte inklusive aller Boards lassen sich als Vorlage speichern.
@@ -20,7 +20,7 @@ updated: 2026-09-01
 Seit dem 1. September 2026 kostet Team 12 € und Business 24 € pro Platz und Monat. Die Erstattungsfrist beträgt einheitlich 14 Tage nach der ersten Zahlung. Single Sign-On ist Teil des Business-Plans und nicht mehr als Add-on erhältlich.
 
 ## Bestandskunden
-Die neuen Preise gelten für alle Abos ab dem 1. September 2026. Ältere Artikel mit früheren Preisen sind als „veraltet" markiert.
+Die neuen Preise gelten für alle Abos ab dem 1. September 2026. Ältere Artikel mit früheren Preisen sind als „veraltet“ markiert.
 
 ---
 id: kb-change-03
@@ -39,7 +39,7 @@ updated: 2024-03-01
 status: outdated
 superseded_by: kb-plans-01
 ---
-> Veraltet: Dieser Artikel beschreibt die Preise bis August 2026. Aktuelle Preise siehe „Pläne und Preise im Überblick".
+> Veraltet: Dieser Artikel beschreibt die Preise bis August 2026. Aktuelle Preise siehe „Pläne und Preise im Überblick“.
 
 ## Team – 10 € pro Platz und Monat
 Bis zu 30 Plätze, unbegrenzte Projekte, Zeiterfassung.
@@ -58,7 +58,7 @@ updated: 2024-05-15
 status: outdated
 superseded_by: kb-refund-01
 ---
-> Veraltet: Seit September 2026 gilt eine Erstattungsfrist von 14 Tagen. Siehe „Erstattungsrichtlinie".
+> Veraltet: Seit September 2026 gilt eine Erstattungsfrist von 14 Tagen. Siehe „Erstattungsrichtlinie“.
 
 ## 30 Tage Geld zurück
 Innerhalb von 30 Tagen nach jeder Zahlung erstatten wir den vollen Betrag ohne Angabe von Gründen.
@@ -71,7 +71,7 @@ updated: 2023-11-02
 status: outdated
 superseded_by: kb-sso-01
 ---
-> Veraltet: SSO ist seit September 2026 nur noch im Business- und Enterprise-Plan enthalten. Siehe „Single Sign-On (SSO) einrichten".
+> Veraltet: SSO ist seit September 2026 nur noch im Business- und Enterprise-Plan enthalten. Siehe „Single Sign-On (SSO) einrichten“.
 
 ## Add-on
 Team-Kunden konnten SSO für 3 € pro Platz und Monat zubuchen.

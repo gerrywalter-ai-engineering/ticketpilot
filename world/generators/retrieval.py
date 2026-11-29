@@ -80,10 +80,19 @@ def build_prompt(article: Article, sections: list[tuple[str, str]]) -> str:
     return "\n".join(parts)
 
 
+def canonical_section(name: str, allowed_sections: set[str]) -> str | None:
+    """Abschnittsname tolerant abgleichen (Leerzeichen, Groß-/Kleinschreibung, ## davor)."""
+    key = name.strip().lstrip("#").strip().casefold()
+    return next((s for s in allowed_sections if s.casefold() == key), None)
+
+
 def validate(q: Question, allowed_sections: set[str]) -> str | None:
+    """Prüft die Frage und setzt den Abschnitt auf den kanonischen Namen."""
     text = q.question.strip()
-    if q.section not in allowed_sections:
+    section = canonical_section(q.section, allowed_sections)
+    if section is None:
         return f"unbekannter Abschnitt '{q.section}'"
+    q.section = section
     if not 20 <= len(text) <= 300:
         return f"Länge {len(text)}"
     if any(w in text.lower() for w in ("artikel", "abschnitt", "hilfe-center")):

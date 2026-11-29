@@ -8,7 +8,7 @@ updated: 2026-09-01
 Innerhalb von **14 Tagen nach der ersten Zahlung** eines Abos erstatten wir den vollen Betrag, ohne Angabe von Gründen. Das gilt für monatliche und jährliche Abos.
 
 ## Doppelte Abbuchung
-Wird immer vollständig erstattet (siehe „Doppelte Abbuchung").
+Wird immer vollständig erstattet (siehe „Doppelte Abbuchung“).
 
 ## Herabstufung
 Bei einer Herabstufung gibt es ein anteiliges Guthaben, keine Auszahlung.
@@ -56,7 +56,7 @@ category: refund
 updated: 2026-05-30
 ---
 ## Vor Ablauf
-Bis zum Ende des Abrechnungszeitraums unter Einstellungen → Abrechnung → „Kündigung zurücknehmen". Das Abo läuft dann unverändert weiter.
+Bis zum Ende des Abrechnungszeitraums unter Einstellungen → Abrechnung → „Kündigung zurücknehmen“. Das Abo läuft dann unverändert weiter.
 
 ## Nach Ablauf
 Schließen Sie einfach ein neues Abo ab. Ihre Daten sind im Free-Plan erhalten geblieben.

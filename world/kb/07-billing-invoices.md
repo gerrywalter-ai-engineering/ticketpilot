@@ -34,7 +34,7 @@ category: billing
 updated: 2026-10-02
 ---
 ## Selbst
-Einstellungen → Abrechnung → Rechnungen → „…" → Erneut senden.
+Einstellungen → Abrechnung → Rechnungen → „…“ → Erneut senden.
 
 ## Über den Support
 Der Support kann jede Rechnung Ihres Workspaces erneut an die hinterlegte Rechnungsadresse senden. Rechnungen werden nur an Adressen des betreffenden Kunden geschickt, nie an Dritte.
@@ -94,7 +94,7 @@ updated: 2026-09-01
 Schlägt eine Abbuchung fehl, versuchen wir es automatisch erneut und informieren die Admins per E-Mail.
 
 ## Frist
-Sie haben 7 Tage Zeit, die Zahlung nachzuholen oder die Zahlungsart zu aktualisieren. Danach wird der Workspace auf „überfällig" gesetzt und schreibgeschützt, bis die Zahlung eingeht. Daten werden nicht gelöscht.
+Sie haben 7 Tage Zeit, die Zahlung nachzuholen oder die Zahlungsart zu aktualisieren. Danach wird der Workspace auf „überfällig“ gesetzt und schreibgeschützt, bis die Zahlung eingeht. Daten werden nicht gelöscht.
 
 ---
 id: kb-billing-08

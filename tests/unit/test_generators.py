@@ -166,3 +166,14 @@ def test_batches_tolerate_formats_of_small_models() -> None:
 
     with pytest.raises(ValidationError):  # Unsinn bleibt Unsinn
         retrieval.QuestionBatch.model_validate({"foo": "bar"})
+
+
+def test_section_names_are_matched_tolerantly() -> None:
+    allowed = {"Unterstützte Quellen", "So geht's"}
+    q = retrieval.Question(section="  unterstützte quellen", question="Kann ich meine Trello-Boards übernehmen?")
+    assert retrieval.validate(q, allowed) is None
+    assert q.section == "Unterstützte Quellen"
+    q2 = retrieval.Question(section="## So geht's", question="Wie ordne ich die Spalten beim Import zu?")
+    assert retrieval.validate(q2, allowed) is None and q2.section == "So geht's"
+    bad = retrieval.Question(section="SSO", question="Was ist der Unterschied zu Single Sign-On?")
+    assert retrieval.validate(bad, allowed) == "unbekannter Abschnitt 'SSO'"

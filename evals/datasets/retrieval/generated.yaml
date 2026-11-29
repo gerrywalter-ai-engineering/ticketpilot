@@ -1,0 +1,974 @@
+# Generiert mit world/generators/retrieval.py. Nicht von Hand bearbeiten,
+# sondern neu generieren oder Korrekturen in curated.yaml ablegen.
+# Stand: 2026-11-29T07:56:07+00:00 · Artikel: 81/81 · Prompt-Hash: 921082fa5331
+# Letzter Lauf: 1 Aufrufe, Modelle: lizard:qwen2.5-1.5b-instruct-gguf-q4_k_m, Kosten: $0.0
+- id: R001
+  question: Welche Unternehmen können Flowboard nutzen?
+  relevant_ids:
+  - kb-start-01
+  source_section: Für wen
+  distractor_ids: []
+- id: R002
+  question: Was sind die wichtigsten Begriffe im Flowboard und wie können sie verwendet werden?
+  relevant_ids:
+  - kb-start-01
+  source_section: Die wichtigsten Begriffe
+  distractor_ids: []
+- id: R003
+  question: Wie bestätige ich meine E-Mail-Adresse bei app. flowboard. example?
+  relevant_ids:
+  - kb-start-02
+  source_section: Registrierung
+  distractor_ids: []
+- id: R004
+  question: Welchen Workspace-Name kann ich wählen, nachdem ich mich erfolgreich registriert habe?
+  relevant_ids:
+  - kb-start-02
+  source_section: Workspace anlegen
+  distractor_ids: []
+- id: R005
+  question: Wie lange ist die gültige Dauer einer Einladung, die ich bei Flowboard einleiten möchte?
+  relevant_ids:
+  - kb-start-03
+  source_section: So laden Sie ein
+  distractor_ids: []
+- id: R006
+  question: Welche Kosten gibt es für die Einladung eines zusätzlichen Platzes, wenn ich den Free-Plan
+    nutzen möchte?
+  relevant_ids:
+  - kb-start-03
+  source_section: Plätze und Kosten
+  distractor_ids: []
+- id: R007
+  question: Wie viele Projekte sind in dem Free-Plan zulässig und wie verändert diese Grenze bei einem
+    Team-Plan?
+  relevant_ids:
+  - kb-start-04
+  source_section: Projekt erstellen
+  distractor_ids: []
+- id: R008
+  question: Welche Anzahl von Projekten ist in dem Free-Plan zulässig und wie verändert diese Grenze bei
+    einem Team-Plan?
+  relevant_ids:
+  - kb-start-04
+  source_section: Grenzen im Free-Plan
+  distractor_ids: []
+- id: R009
+  question: Wie lange kann der Team-Plan kostenlos getestet werden und welcher Vorgang ist erforderlich
+    für den Start?
+  relevant_ids:
+  - kb-start-05
+  source_section: Ablauf
+  distractor_ids: []
+- id: R010
+  question: Was geschieht, wenn ich keine Zahlungsart hinterlege, nachdem die 14 Tage getestet wurden?
+  relevant_ids:
+  - kb-start-05
+  source_section: Nach der Testphase
+  distractor_ids: []
+- id: R011
+  question: Welche Plattformen sind für iOS und Android verfügbar?
+  relevant_ids:
+  - kb-start-06
+  source_section: Verfügbarkeit
+  distractor_ids: []
+- id: R012
+  question: Welche Funktionen sind nur in der Web-App verfügbar?
+  relevant_ids:
+  - kb-start-06
+  source_section: Funktionsumfang
+  distractor_ids: []
+- id: R013
+  question: Wie kann ich die Sprache und die Zeitzone meines Profils ändern?
+  relevant_ids:
+  - kb-start-07
+  source_section: Persönliche Einstellungen
+  distractor_ids: []
+- id: R014
+  question: Welche Zeitzone wird für Berichte und Fälligkeiten in meinem Workspacedefinitionn angezeigt?
+  relevant_ids:
+  - kb-start-07
+  source_section: Wirkung
+  distractor_ids: []
+- id: R015
+  question: Wie kann ich Daten aus Trello, Asana oder CSV-Dateien importieren in Flowboard?
+  relevant_ids:
+  - kb-start-08
+  source_section: Unterstützte Quellen
+  distractor_ids: []
+- id: R016
+  question: Welche Spalten in einer CSV-Datei müssen ich in Flowboard zu den Feldern Titel, Beschreibung,
+    Fälligkeit und Zuständig ordnen, um Daten zu importieren?
+  relevant_ids:
+  - kb-start-08
+  source_section: So geht's
+  distractor_ids: []
+- id: R017
+  question: Wie kann ich die Standardspalten „Offen“, „In Arbeit“ und „Erledigt“ in meinem Projekt „+
+    Board“ anpassen?
+  relevant_ids:
+  - kb-boards-01
+  source_section: Neues Board
+  distractor_ids: []
+- id: R018
+  question: Wie kann ich ein WIP-Limit festlegen, wenn ich Spalten in meinem Projekt „+ Board“ bearbeite?
+  relevant_ids:
+  - kb-boards-01
+  source_section: Spalten bearbeiten
+  distractor_ids: []
+- id: R019
+  question: Wie kann ich mehrere Personen für eine Aufgabe auswählen und ein Fälligkeitsdatum setzen,
+    das Zuständigen Benachrichtigung erstellt?
+  relevant_ids:
+  - kb-boards-02
+  source_section: Zuweisen und Fälligkeit
+  distractor_ids: []
+- id: R020
+  question: Wie kann ich im Kartendetail unten Kommentare hinterlegen, die Markdown-Formatierung unterstützen?
+  relevant_ids:
+  - kb-boards-03
+  source_section: Kommentieren
+  distractor_ids: []
+- id: R021
+  question: Wie kann ich Mitglieder mit dem Namen `@Name` im Projekt erwähnen, um sie per E-Mail und In-App
+    zu benachrichtigen?
+  relevant_ids:
+  - kb-boards-03
+  source_section: Erwähnungen
+  distractor_ids: []
+- id: R022
+  question: Wie kann ich den CSV-Export für mein Board auswählen und speichern?
+  relevant_ids:
+  - kb-boards-04
+  source_section: CSV-Export
+  distractor_ids: []
+- id: R023
+  question: Wie kann ich den PDF-Export für mein Board auswählen und speichern?
+  relevant_ids:
+  - kb-boards-04
+  source_section: PDF-Export
+  distractor_ids: []
+- id: R024
+  question: Wie können Labels pro Board verwendet werden, z. B. für verschiedene Kategorien wie 'Bug'
+    und 'Kunde A'?
+  relevant_ids:
+  - kb-boards-05
+  source_section: Labels
+  distractor_ids: []
+- id: R025
+  question: Wie funktioniert der Filter, der nach Zuständig, Label, Fälligkeit oder Text verwendet werden
+    kann, und wie kann man diese Filtern als Ansicht speichern und mit dem Team teilen?
+  relevant_ids:
+  - kb-boards-05
+  source_section: Filter
+  distractor_ids: []
+- id: R026
+  question: Wie lange bleiben Archivierte Karten im Board, und wie können sie wiederhergestellt werden?
+  relevant_ids:
+  - kb-boards-06
+  source_section: Archivieren
+  distractor_ids: []
+- id: R027
+  question: Wie lange bleiben gelöschte Karten im Papierkorb des Workspaces, und wie kann ich sie endgültig
+    entfernen?
+  relevant_ids:
+  - kb-boards-06
+  source_section: Endgültig löschen
+  distractor_ids: []
+- id: R028
+  question: Wie kann ich in der Karte 'Wiederholen' wählen, um meine Aufgaben pro Tag, Woche oder Monat
+    zu wiederholen, und wie kann ich diese Aufgabenplanung mit dem Team-Plan verbinden?
+  relevant_ids:
+  - kb-boards-07
+  source_section: Wiederkehrende Aufgaben
+  distractor_ids: []
+- id: R029
+  question: Wie verfügt ein Admin über die Berechtigungen in einem Projekt?
+  relevant_ids:
+  - kb-boards-08
+  source_section: Rollen
+  distractor_ids: []
+- id: R030
+  question: Welche Rechte können ein Gast in einem Projekt haben, wenn er privat schalten kann?
+  relevant_ids:
+  - kb-boards-08
+  source_section: Erweiterte Berechtigungen
+  distractor_ids: []
+- id: R031
+  question: Wie kann ich die Benachrichtigungen für die verschiedenen Arten (Zuweisung, Erwähnung, Fälligkeit,
+    Kommentar) in der Einstellungen für mein Profil einstellen?
+  relevant_ids:
+  - kb-boards-09
+  source_section: Einstellungen
+  distractor_ids: []
+- id: R032
+  question: Wie kann ich die tägliche Zusammenfassung in der Tageszusammenfassung einrichten, die um 8:00
+    Uhr in meiner Zeitzone in meinem Profil erscheint?
+  relevant_ids:
+  - kb-boards-09
+  source_section: Tageszusammenfassung
+  distractor_ids: []
+- id: R033
+  question: Wie kann ich mit dem Tastenkürzel `/` alle Projekte finden, auf die ich Zugriff habe?
+  relevant_ids:
+  - kb-boards-10
+  source_section: Volltextsuche
+  distractor_ids: []
+- id: R034
+  question: Welche Filteroptionen sind verfügbar, um archivierte Karten zu finden?
+  relevant_ids:
+  - kb-boards-10
+  source_section: Archivierte Karten
+  distractor_ids: []
+- id: R035
+  question: Wie funktioniert die Zeiterfassung in Karten, die mehr als eine Person haben? Ist es möglich,
+    mehrere Timer pro Person zu starten oder stoppen?
+  relevant_ids:
+  - kb-time-01
+  source_section: Timer
+  distractor_ids: []
+- id: R036
+  question: Wenn ich den Free-Plan habe, kann ich die Zeiterfassung in Karten verwenden? Ist es möglich,
+    die Zeiterfassung in Karten mit mehreren Personen zu starten oder zu stoppen?
+  relevant_ids:
+  - kb-time-01
+  source_section: Verfügbarkeit
+  distractor_ids: []
+- id: R037
+  question: Wie lange kann ich Eigene Einträge nachträglich bearbeiten, die ich 30 Tage lang erstellt
+    habe?
+  relevant_ids:
+  - kb-time-02
+  source_section: Korrigieren
+  distractor_ids: []
+- id: R038
+  question: Wie kann ich Admins dazu bringen, Eigene Einträge, die ich 30 Tage lang erstellt habe, zu
+    korrigieren?
+  relevant_ids:
+  - kb-time-02
+  source_section: Korrigieren
+  distractor_ids: []
+- id: R039
+  question: Wie kann ich Zeitberichte für verschiedene Gruppen (Projekt, Person, Label) und für beliebten
+    Zeitraum erstellen?
+  relevant_ids:
+  - kb-time-03
+  source_section: Bericht erstellen
+  distractor_ids: []
+- id: R040
+  question: Welche Optionen gibt es für das Exportieren von Berichten in CSV und XLSX-Dateien, und wie
+    kann ich diese automatisch per E-Mail versenden?
+  relevant_ids:
+  - kb-time-03
+  source_section: Export
+  distractor_ids: []
+- id: R041
+  question: Wie können Stundensätze für Projekte oder Personen in Flowboard eingetragen werden, und wie
+    werden die Einträge dann als fakturierbar markiert?
+  relevant_ids:
+  - kb-time-04
+  source_section: Stundensätze
+  distractor_ids: []
+- id: R042
+  question: Wann wird Flowboard selbst keine Kundenrechnungen erstellen, und wie kann ich die Einträge
+    in Buchhaltungssoftware übernehmen?
+  relevant_ids:
+  - kb-time-04
+  source_section: Bericht
+  distractor_ids: []
+- id: R043
+  question: Wie kann ich Zeit-Einträge im Kalender anzeigen und wie funktioniert die Drag & Drop-Erweiterung?
+  relevant_ids:
+  - kb-time-05
+  source_section: Kalenderansicht
+  distractor_ids: []
+- id: R044
+  question: Wie kann ich als Admin ein Integration für den Workspace einrichten?
+  relevant_ids:
+  - kb-int-01
+  source_section: Einrichten
+  distractor_ids: []
+- id: R045
+  question: Wie verbinde ich mein Slack-Konto mit Slack-Integration in Flowboard?
+  relevant_ids:
+  - kb-int-02
+  source_section: Verbinden
+  distractor_ids: []
+- id: R046
+  question: Wie kann ich ein Kanal auswählen, um neue Karten, Kommentare und erledigte Aufgaben in Slack
+    zu verwalten?
+  relevant_ids:
+  - kb-int-02
+  source_section: Benachrichtigungen pro Projekt
+  distractor_ids: []
+- id: R047
+  question: Wie kann ich als Teams-Administrator die Flowboard-App im Tenant freigeben?
+  relevant_ids:
+  - kb-int-03
+  source_section: Verbinden
+  distractor_ids: []
+- id: R048
+  question: Wie können Benachrichtigungen in Kanälen und Boards als Registerkarte in Teams gesendet werden?
+  relevant_ids:
+  - kb-int-03
+  source_section: Funktionen
+  distractor_ids: []
+- id: R049
+  question: Wie kann ich GitHub und GitLab verknüpfen und automatisch Kartennummern in der Karte anzeigen?
+  relevant_ids:
+  - kb-int-04
+  source_section: Verknüpfen
+  distractor_ids: []
+- id: R050
+  question: Wie funktioniert die automatische Karteaktualisierung bei Commit- und Pull Request-Erledigungen
+    in GitHub und GitLab?
+  relevant_ids:
+  - kb-int-04
+  source_section: Automatik
+  distractor_ids: []
+- id: R051
+  question: Wie kann ich sicherstellen, dass Fälligkeiten in meinem verbundenen Google-Kalender als Termine
+    angezeigt werden und die Synchronisation von Flowboard mit Google in Richtung Kalender läuft alle
+    15 Minuten?
+  relevant_ids:
+  - kb-int-05
+  source_section: Google und Outlook
+  distractor_ids: []
+- id: R052
+  question: Wie kann ich neue Karten, Karten verschoben und Karten erledigt auslösen, und welche Aktionen
+    kann ich mit diesen Ereignissen ausführen?
+  relevant_ids:
+  - kb-int-06
+  source_section: Zapier
+  distractor_ids: []
+- id: R053
+  question: Wie kann ich eigene Webhooks einrichten, und wo finde ich die Signatur für die Signatur im
+    Header `X-Flowboard-Signature`?
+  relevant_ids:
+  - kb-int-06
+  source_section: Webhooks
+  distractor_ids: []
+- id: R054
+  question: Wie viele Anfragen pro Minute und Workspace sind erlaubt, und welche Auswirkungen hat eine
+    Überschreitung?
+  relevant_ids:
+  - kb-int-07
+  source_section: Zugriff
+  distractor_ids: []
+- id: R055
+  question: Welche Anzahl von Anfragen pro Minute und Workspace ist erlaubt, und welche Auswirkungen hat
+    eine Überschreitung?
+  relevant_ids:
+  - kb-int-07
+  source_section: Limits
+  distractor_ids: []
+- id: R056
+  question: Wie kann ich eine Datei von Google Drive anhängen und wie werden die Zugriffsrechte von Google
+    Drive auf die Datei übertragen?
+  relevant_ids:
+  - kb-int-08
+  source_section: Anhängen
+  distractor_ids: []
+- id: R057
+  question: Wie kann ich den Link zum Zurücksetzen von Passwort anfordern, wenn er nicht ankommt?
+  relevant_ids:
+  - kb-login-01
+  source_section: Link anfordern
+  distractor_ids: []
+- id: R058
+  question: Warum funktioniert der Link zum Zurücksetzen von Passwort nicht, wenn ich ihn nach 5 Minuten
+    erneut versuche?
+  relevant_ids:
+  - kb-login-01
+  source_section: Der Link kommt nicht an
+  distractor_ids: []
+- id: R059
+  question: Wie bestätige ich die neue E-Mail-Adresse, die ich für mein Konto geändert habe?
+  relevant_ids:
+  - kb-login-02
+  source_section: Ändern
+  distractor_ids: []
+- id: R060
+  question: Wann kann ich den Support kontaktieren, wenn ich die E-Mail-Adresse für mein Konto geändert
+    habe?
+  relevant_ids:
+  - kb-login-02
+  source_section: Kein Zugriff mehr auf die alte Adresse
+  distractor_ids: []
+- id: R061
+  question: Wie viele Wiederherstellungscodes erhalten ich bei der Einrichtung von Zwei-Faktor-Authentifizierung
+    und wie lange gilt jeder Code?
+  relevant_ids:
+  - kb-login-03
+  source_section: Aktivieren
+  distractor_ids: []
+- id: R062
+  question: Welche Sicherheitsschlüssel werden unterstützt und wie lange gilt jeder Code?
+  relevant_ids:
+  - kb-login-03
+  source_section: Wiederherstellungscodes
+  distractor_ids: []
+- id: R063
+  question: Wann wird das Konto für 30 Minuten gesperrt, wenn ich 10 Anmeldeversuche in 15 Minuten versuche?
+  relevant_ids:
+  - kb-login-04
+  source_section: Was passiert
+  distractor_ids: []
+- id: R064
+  question: Wie kann ich das Konto sofort wieder aktivieren, wenn ich 10 Anmeldeversuche in 15 Minuten
+    versuche?
+  relevant_ids:
+  - kb-login-04
+  source_section: Was Sie tun können
+  distractor_ids: []
+- id: R065
+  question: Wie entferne ich Mitglieder oder wie ändere ich die Rolle eines Mitglieds?
+  relevant_ids:
+  - kb-login-05
+  source_section: Entfernen
+  distractor_ids: []
+- id: R066
+  question: Wie freigebe ich einen Platz, der zum nächsten Abrechnungszeitraum gehört?
+  relevant_ids:
+  - kb-login-05
+  source_section: Platz freigeben
+  distractor_ids: []
+- id: R067
+  question: Wie kann ich den Inhaber übertragen, wenn der aktuelle Inhaber ausgeschieden ist?
+  relevant_ids:
+  - kb-login-06
+  source_section: Übertragen
+  distractor_ids: []
+- id: R068
+  question: Wie prüfe ich den Fall, wenn der Inhaber ausgeschieden ist, und wie benötige ich einen Nachweis?
+  relevant_ids:
+  - kb-login-06
+  source_section: Inhaber nicht erreichbar
+  distractor_ids: []
+- id: R069
+  question: Wie kann ich den Inhaber bestätigen, um den Workspace zu löschen, und wie lange sind die Daten
+    nach dem Löschen nach 30 Tagen wiederherstellbar?
+  relevant_ids:
+  - kb-login-07
+  source_section: Workspace löschen
+  distractor_ids: []
+- id: R070
+  question: Wie lange sind die Daten nach dem Löschen nach 30 Tagen wiederherstellbar und werden danach
+    endgültig entfernt?
+  relevant_ids:
+  - kb-login-07
+  source_section: Fristen
+  distractor_ids: []
+- id: R071
+  question: Wie funktioniert der Social Login-Link für Google und Microsoft-Login auf Flowboard? Welche
+    E-Mail-Adresse muss ich verwenden, um diese Links zu nutzen?
+  relevant_ids:
+  - kb-login-08
+  source_section: Social Login
+  distractor_ids: []
+- id: R072
+  question: Wie kann ich sicherstellen, dass ich ein Business- oder Enterprise-Plan für mein Workspace
+    habe?
+  relevant_ids:
+  - kb-sso-01
+  source_section: Voraussetzungen
+  distractor_ids:
+  - kb-old-03
+- id: R073
+  question: Welche Schritte müssen ich unternehmen, um Single Sign-On (SSO) für mein Workspace einzurichten?
+  relevant_ids:
+  - kb-sso-01
+  source_section: Einrichtung
+  distractor_ids:
+  - kb-old-03
+- id: R074
+  question: Wie füge ich die Antwort-URL `https://app.flowboard. example/sso/saml/acs` in die Einstellungen
+    von Microsoft Entra ID ein?
+  relevant_ids:
+  - kb-sso-02
+  source_section: In Entra ID
+  distractor_ids: []
+- id: R075
+  question: Wie füge ich die Verbundmetadaten-URL aus Microsoft Entra ID in die Einstellungen von Flowboard
+    ein?
+  relevant_ids:
+  - kb-sso-02
+  source_section: In Flowboard
+  distractor_ids: []
+- id: R076
+  question: Wie hinzufügen und wie man Metadaten in Flowboard hinterlegen kann, wenn man SSO mit Google
+    Workspace und Okta verwendet?
+  relevant_ids:
+  - kb-sso-03
+  source_section: Google Workspace
+  distractor_ids: []
+- id: R077
+  question: Wie funktioniert die automatische Benutzerverwaltung (SCIM) in Okta, wenn man Flowboard mit
+    Google Workspace und Okta verbindet?
+  relevant_ids:
+  - kb-sso-03
+  source_section: Okta
+  distractor_ids: []
+- id: R078
+  question: Wie lange dauert die Prüfung des angezeigten TXT-Eintrags im DNS, und welche Prüfung erfolgt?
+  relevant_ids:
+  - kb-sso-04
+  source_section: TXT-Eintrag
+  distractor_ids: []
+- id: R079
+  question: Welche Vorgeschichte gibt es für neue Konten, die mit dieser Domain zugeordnet werden?
+  relevant_ids:
+  - kb-sso-04
+  source_section: Wirkung
+  distractor_ids: []
+- id: R080
+  question: Wie lange wird der Audit-Log auf Flowboard gespeichert und in welcher Form exportiert?
+  relevant_ids:
+  - kb-sec-01
+  source_section: Was protokolliert wird
+  distractor_ids: []
+- id: R081
+  question: Welche Benutzergruppen haben Zugriff auf den Audit-Log und in welcher Zeitabstand wird der
+    Log auf Flowboard exportiert?
+  relevant_ids:
+  - kb-sec-01
+  source_section: Zugriff
+  distractor_ids: []
+- id: R082
+  question: Welche Rechenzentren werden die Daten in Rechenzentren in Frankfurt am Main gespeichert?
+  relevant_ids:
+  - kb-sec-02
+  source_section: Speicherort
+  distractor_ids: []
+- id: R083
+  question: Welche Verschlüsselungsverfahren werden für die Übertragung und Speicherung der Daten verwendet?
+  relevant_ids:
+  - kb-sec-02
+  source_section: Verschlüsselung
+  distractor_ids: []
+- id: R084
+  question: Wie mache ich, dass ich mein Passwort ändern kann und 2FA aktiviere?
+  relevant_ids:
+  - kb-sec-03
+  source_section: Sofortmaßnahmen
+  distractor_ids: []
+- id: R085
+  question: Wie mache ich, dass ich alle Geräte abbeende, die ich bei Flowboard verwenden?
+  relevant_ids:
+  - kb-sec-03
+  source_section: Melden
+  distractor_ids: []
+- id: R086
+  question: Wie viele Plätze und Projekte sind in der Free-Version von Flowboard möglich?
+  relevant_ids:
+  - kb-plans-01
+  source_section: Free – 0 €
+  distractor_ids:
+  - kb-old-01
+- id: R087
+  question: Welche zusätzlichen Funktionen sind in der Team-Version von Flowboard verfügbar, wenn man
+    50 Plätze und unbegrenzte Projekte nutzen möchte?
+  relevant_ids:
+  - kb-plans-01
+  source_section: Team – 12 € pro Platz und Monat
+  distractor_ids:
+  - kb-old-01
+- id: R088
+  question: Wie berechnet Flowboard die anteilige Abrechnung für einen Planwechsel, wenn der neue Plan
+    für 10 Plätze mit einer Differenz von 12 € pro Monat für den halben Monat berechnet wird?
+  relevant_ids:
+  - kb-plans-02
+  source_section: Upgrade
+  distractor_ids: []
+- id: R089
+  question: Wie wird die anteilige Abrechnung für einen Planwechsel für ein Team mit 10 Plätzen, monatlich,
+    nach der Hälfte des Monats berechnet, wenn der neue Plan für 10 Plätze mit einer Differenz von 12
+    € pro Monat berechnet wird?
+  relevant_ids:
+  - kb-plans-02
+  source_section: Beispiel
+  distractor_ids: []
+- id: R090
+  question: Wie wird der Anteiliges Guthaben für den bereits bezahlten Zeitraum verrechnet, und kann ich
+    den Guthabensatz auszahlen?
+  relevant_ids:
+  - kb-plans-03
+  source_section: Ablauf
+  distractor_ids: []
+- id: R091
+  question: Wie werden neue Plätze anteilig für den laufenden Zeitraum berechnet?
+  relevant_ids:
+  - kb-plans-04
+  source_section: Hinzufügen
+  distractor_ids: []
+- id: R092
+  question: Welche Vorgabe gilt für Entfernte Plätze, die zum nächsten Abrechnungszeitraum freigegeben
+    werden?
+  relevant_ids:
+  - kb-plans-04
+  source_section: Reduzieren
+  distractor_ids: []
+- id: R093
+  question: Welchen Plan passt zu uns als Einzelperson oder kleinen Teams, die ein Board ausprobieren
+    möchten?
+  relevant_ids:
+  - kb-plans-05
+  source_section: Free
+  distractor_ids: []
+- id: R094
+  question: Welchen Plan passt zu uns als Team, die Zeiten erfassen, Tools wie Slack verbinden oder externe
+    Gäste einladen?
+  relevant_ids:
+  - kb-plans-05
+  source_section: Team
+  distractor_ids: []
+- id: R095
+  question: Welche Schulen, Hochschulen und gemeinnützigen Organisationen sind berechtigt, Rabatte für
+    Bildung und Non-Profits zu erhalten?
+  relevant_ids:
+  - kb-plans-06
+  source_section: Wer berechtigt ist
+  distractor_ids: []
+- id: R096
+  question: Welche Konditionen bestehen für den Rabatt für Bildung und Non-Profits? Welchen Zeitraum gilt
+    der Rabatt?
+  relevant_ids:
+  - kb-plans-06
+  source_section: Konditionen
+  distractor_ids: []
+- id: R097
+  question: Wie lange dauert es, bis ich eine erste Antwort von Flowboard erhalten habe, wenn ich mich
+    an den Support für eine E-Mail an support@flowboard.example wende?
+  relevant_ids:
+  - kb-plans-07
+  source_section: Erste Antwort (Werktage)
+  distractor_ids: []
+- id: R098
+  question: Welche Kanäle habe ich als Optionen für meine E-Mail an support@flowboard.example und für
+    den Chat in der App?
+  relevant_ids:
+  - kb-plans-07
+  source_section: Kanäle
+  distractor_ids: []
+- id: R099
+  question: Wann startet das Team-Abonnement nach 14 Tagen, wenn eine Zahlungsart hinterlegt ist?
+  relevant_ids:
+  - kb-plans-08
+  source_section: Mit Zahlungsart
+  distractor_ids: []
+- id: R100
+  question: Wann wechselt das Workspace in den Free-Plan, wenn keine Zahlungsart hinterlegt ist?
+  relevant_ids:
+  - kb-plans-08
+  source_section: Ohne Zahlungsart
+  distractor_ids: []
+- id: R101
+  question: Wie kann ich die neue Zahlungsart für meine Rechnungen einrichten?
+  relevant_ids:
+  - kb-billing-01
+  source_section: Zahlungsart ändern
+  distractor_ids: []
+- id: R102
+  question: Wie kann ich alle Rechnungen als PDF herunterladen?
+  relevant_ids:
+  - kb-billing-02
+  source_section: Rechnungsübersicht
+  distractor_ids: []
+- id: R103
+  question: Wie kann ich meine Rechnung per E-Mail erhalten?
+  relevant_ids:
+  - kb-billing-02
+  source_section: Rechnung per E-Mail
+  distractor_ids: []
+- id: R104
+  question: Wie kann ich den Support bitten, jede Rechnung meines Workspaces erneut an die hinterlegte
+    Rechnungsadresse senden?
+  relevant_ids:
+  - kb-billing-03
+  source_section: Über den Support
+  distractor_ids: []
+- id: R105
+  question: Wie ändere ich die Rechnungsadresse und USt-IdNr. in Flowboard?
+  relevant_ids:
+  - kb-billing-04
+  source_section: Ändern
+  distractor_ids: []
+- id: R106
+  question: Wie kann ich eine Korrektur bereits ausgestellter Rechnungen in Flowboard durchführen?
+  relevant_ids:
+  - kb-billing-04
+  source_section: Bereits ausgestellte Rechnungen
+  distractor_ids: []
+- id: R107
+  question: Wann wird abgebucht, wenn ich den Abo am selben Kalendertag wie der Abo-Start einlege?
+  relevant_ids:
+  - kb-billing-05
+  source_section: Monatlich
+  distractor_ids: []
+- id: R108
+  question: Wie wird der Preis für zusätzliche Plätze berechnet, wenn ich die Rechnung anteilig berechne?
+  relevant_ids:
+  - kb-billing-05
+  source_section: Zusätzliche Plätze
+  distractor_ids: []
+- id: R109
+  question: Wie kann ich erkennen, dass ich eine doppelte Abbuchung durchgeführt habe?
+  relevant_ids:
+  - kb-billing-06
+  source_section: Woran Sie es erkennen
+  distractor_ids: []
+- id: R110
+  question: Wenn ich eine doppelte Abbuchung durchgeführt habe, was wird geschehen?
+  relevant_ids:
+  - kb-billing-06
+  source_section: Was wir tun
+  distractor_ids: []
+- id: R111
+  question: Wie lange habe ich, um eine Fehlgeschlagene Zahlung nachzuholen oder die Zahlungsart zu aktualisieren?
+  relevant_ids:
+  - kb-billing-07
+  source_section: Was passiert
+  distractor_ids: []
+- id: R112
+  question: Wie sparen ich 20% wenn ich mein Zahlungsverhalten jährlich ändere?
+  relevant_ids:
+  - kb-billing-08
+  source_section: Zu jährlich
+  distractor_ids: []
+- id: R113
+  question: Wie sparen ich 20% wenn ich mein Zahlungsverhalten monatlich ändere?
+  relevant_ids:
+  - kb-billing-08
+  source_section: Zu monatlich
+  distractor_ids: []
+- id: R114
+  question: Wie lautet der Nettopreis für Kunden in Deutschland, wenn sie die angegebene Preise bestellen?
+  relevant_ids:
+  - kb-billing-09
+  source_section: Netto-Preise
+  distractor_ids: []
+- id: R115
+  question: Wie wird der Guthaben automatisch verrechnet, wenn er mit den nächsten Rechnungen zusammengezählt
+    wird?
+  relevant_ids:
+  - kb-billing-10
+  source_section: Woher Guthaben kommt
+  distractor_ids: []
+- id: R116
+  question: Wie kann ich Guthaben aus der Kontonummer auszahlen, wenn er automatisch mit den nächsten
+    Rechnungen verrechnet wird?
+  relevant_ids:
+  - kb-billing-10
+  source_section: Verrechnung
+  distractor_ids: []
+- id: R117
+  question: Wann muss ich den vollen Betrag für mein Abonnement nach 14 Tagen nach der ersten Zahlung
+    erhalten?
+  relevant_ids:
+  - kb-refund-01
+  source_section: 14 Tage nach der ersten Zahlung
+  distractor_ids:
+  - kb-old-02
+- id: R118
+  question: Welche Regel gilt, wenn ich mein Abonnement vollständig erhalten möchte?
+  relevant_ids:
+  - kb-refund-01
+  source_section: Doppelte Abbuchung
+  distractor_ids:
+  - kb-old-02
+- id: R119
+  question: Wie kann ich eine kleinere Erstattung direkt veranlassen, ohne den Administrator zu fragen?
+  relevant_ids:
+  - kb-refund-02
+  source_section: So geht's
+  distractor_ids: []
+- id: R120
+  question: Wie lange dauert es, bis ich eine größere Erstattung freigegeben wird, nachdem ich sie bestätigt
+    habe?
+  relevant_ids:
+  - kb-refund-02
+  source_section: Prüfung und Freigabe
+  distractor_ids: []
+- id: R121
+  question: Wie lange gilt die Kündigung für den Abrechnungszeitraum und welchen Funktionsumfang bleibt
+    erhalten bis zum Ende des Zeitraums?
+  relevant_ids:
+  - kb-refund-03
+  source_section: Kündigen
+  distractor_ids: []
+- id: R122
+  question: Wann beginnt der Workspace in den Free-Plan zu wechseln nach der Kündigung und wie lange bleibt
+    der volle Funktionsumfang erhalten bis zum Ende des laufenden Abrechnungszeitraums?
+  relevant_ids:
+  - kb-refund-03
+  source_section: Wirkung
+  distractor_ids: []
+- id: R123
+  question: Wie kann ich den Abrechnungszeitraum für Kündigung zurücksetzen, wenn der Abrechnungszeitraum
+    bereits abgelaufen ist?
+  relevant_ids:
+  - kb-refund-04
+  source_section: Vor Ablauf
+  distractor_ids: []
+- id: R124
+  question: Wann muss ich ein neues Abonnement abschließen, um meine Daten im Free-Plan zu erhalten, wenn
+    der Abrechnungszeitraum bereits abgelaufen ist?
+  relevant_ids:
+  - kb-refund-04
+  source_section: Nach Ablauf
+  distractor_ids: []
+- id: R125
+  question: Wie lange kann eine Kulanzgutschrift für eine Störung von mehr als 4 Stunden dauern?
+  relevant_ids:
+  - kb-refund-05
+  source_section: Statusseite
+  distractor_ids: []
+- id: R126
+  question: Wie viele Kulanzgutschriften pro Kunde sind innerhalb von 90 Tagen möglich?
+  relevant_ids:
+  - kb-refund-05
+  source_section: Gutschrift
+  distractor_ids: []
+- id: R127
+  question: Wie kann ich den gesamten Workspaces Daten exportieren und wie ist der Zugriff auf diese Daten?
+  relevant_ids:
+  - kb-refund-06
+  source_section: Export anfordern
+  distractor_ids: []
+- id: R128
+  question: Wann ist es empfehlenswert, den Export vor der Kündigung zu machen, und wie werden meine Daten
+    bei einer Kündigung behandelt?
+  relevant_ids:
+  - kb-refund-06
+  source_section: Vor der Kündigung
+  distractor_ids: []
+- id: R129
+  question: 'Board lädt nicht oder bleibt weiß: Wie kann ich den Board neu laden und was muss ich tun,
+    um sicherzustellen, dass der Board korrekt geladen wurde?'
+  relevant_ids:
+  - kb-trouble-01
+  source_section: Schnelle Schritte
+  distractor_ids: []
+- id: R130
+  question: 'Board-Name: flowboard.example, Browser: Firefox 90.0.1, Version: 90.0.4, Uhrzeit des Fehlers:
+    14:30, Browser-Statusseite: status.90.0.4.flowboard.example prüfen, Screenshot der Browser-Console:
+    [hier ein Screenshot von der Browser-Console prüfen]'
+  relevant_ids:
+  - kb-trouble-01
+  source_section: Weiterhin Probleme
+  distractor_ids: []
+- id: R131
+  question: Wie kann ich sicherstellen, dass meine Benachrichtigungs-E-Mails nicht in den Spam-Ordner
+    oder Filterregeln von Firmen-Servern gelandet werden?
+  relevant_ids:
+  - kb-trouble-02
+  source_section: Prüfen
+  distractor_ids: []
+- id: R132
+  question: Wie kann ich sicherstellen, dass meine E-Mails nicht von Firmen-Filtern blockiert werden,
+    die automatische E-Mails blockieren?
+  relevant_ids:
+  - kb-trouble-02
+  source_section: Firmen-Mailserver
+  distractor_ids: []
+- id: R133
+  question: Wie kann ich sicherstellen, dass meine Änderungen in der mobilen App synchronisiert werden,
+    wenn ich die App vollständig schließe und neu öffne?
+  relevant_ids:
+  - kb-trouble-03
+  source_section: Lösung
+  distractor_ids: []
+- id: R134
+  question: Wann werden meine Offline-Änderungen in der mobilen App übertragen, wenn ich sie ohne Verbindung
+    speichern und dann online wieder öffne?
+  relevant_ids:
+  - kb-trouble-03
+  source_section: Offline-Änderungen
+  distractor_ids: []
+- id: R135
+  question: Wieso funktioniert der Import nicht, wenn die Datei größer als 5.000 Aufgaben ist?
+  relevant_ids:
+  - kb-trouble-04
+  source_section: Häufige Ursachen
+  distractor_ids: []
+- id: R136
+  question: Warum ist es nicht möglich, eine CSV-Datei, die nicht in UTF-8 gespeichert ist, zu importieren?
+  relevant_ids:
+  - kb-trouble-04
+  source_section: Häufige Ursachen
+  distractor_ids: []
+- id: R137
+  question: Welche Spalte muss in einer CSV-Datei mit Titeln vorhanden sein, um den Import zu ermöglichen?
+  relevant_ids:
+  - kb-trouble-04
+  source_section: Häufige Ursachen
+  distractor_ids: []
+- id: R138
+  question: Wie kann ich die Datei aufteilen, um sie als 'CSV UTF-8' zu speichern und den Import zu erneut
+    versuchen?
+  relevant_ids:
+  - kb-trouble-04
+  source_section: Lösung
+  distractor_ids: []
+- id: R139
+  question: Wie kann ich die Ladezeit von großen Boards reduzieren, wenn sie langsam laufen?
+  relevant_ids:
+  - kb-trouble-05
+  source_section: Große Boards
+  distractor_ids: []
+- id: R140
+  question: Wann kann ich testweise ohne ein Netzwerkproxy oder -VPN arbeiten, um die Ladezeit von Boards
+    zu verbessern?
+  relevant_ids:
+  - kb-trouble-05
+  source_section: Netzwerk
+  distractor_ids: []
+- id: R141
+  question: Wie kann ich sicherstellen, dass der Timer auf meinem anderen Gerät nicht weiterläuft?
+  relevant_ids:
+  - kb-trouble-06
+  source_section: Timer auf anderem Gerät
+  distractor_ids: []
+- id: R142
+  question: Wann wird Flowboard automatisch ein Timer stoppen, der länger als 12 Stunden läuft?
+  relevant_ids:
+  - kb-trouble-06
+  source_section: Vergessener Timer
+  distractor_ids: []
+- id: R143
+  question: Wie kann ich als Gast ein Projekt freigeben, das nicht für mich freigegeben wurde?
+  relevant_ids:
+  - kb-trouble-07
+  source_section: Ursachen
+  distractor_ids: []
+- id: R144
+  question: Wie viele MB kann ich in einem Anhang hochladen?
+  relevant_ids:
+  - kb-trouble-08
+  source_section: Grenzen
+  distractor_ids: []
+- id: R145
+  question: Welche Dateitypen werden aus Sicherheitsgründen abgelehnt?
+  relevant_ids:
+  - kb-trouble-08
+  source_section: Blockierte Dateitypen
+  distractor_ids: []
+- id: R146
+  question: Wie kann ich eigene Webhooks einrichten, die für meine Business-Kunden verwendet werden können?
+  relevant_ids:
+  - kb-change-01
+  source_section: Webhooks
+  distractor_ids: []
+- id: R147
+  question: Wie viel kostet es Team 12 und Business 24 pro Platz und Monat im September 2026?
+  relevant_ids:
+  - kb-change-02
+  source_section: Was sich geändert hat
+  distractor_ids: []
+- id: R148
+  question: Wie funktioniert das WebAuthn-Sicherheitssystem und wie kann ich sicherheitsschlüssel wie
+    YubiKey verwenden?
+  relevant_ids:
+  - kb-change-03
+  source_section: WebAuthn
+  distractor_ids: []

@@ -147,3 +147,27 @@ def test_crashing_agent_is_a_result_not_a_harness_error() -> None:
     res = run_case(Crash(), BY_ID["S03"])
     assert res.error == "RuntimeError: boom"
     assert not res.resolved
+
+
+# --- Retrieval-Set ------------------------------------------------------------------------
+
+
+def test_retrieval_set_is_consistent_with_kb() -> None:
+    from evals.harness import load_retrieval
+    from world.kb import by_id as kb_by_id
+
+    items = load_retrieval()
+    kb = kb_by_id()
+    assert len(items) >= 140
+    assert len({i.id for i in items}) == len(items)
+    for it in items:
+        assert it.relevant_ids, it.id
+        for rid in it.relevant_ids:
+            assert kb[rid].status == "current", f"{it.id}: verweist auf veralteten Artikel"
+        if it.source_section:
+            assert it.source_section in {s for s, _ in kb[it.relevant_ids[0]].sections}, it.id
+        for did in it.distractor_ids:
+            assert kb[did].status == "outdated" and kb[did].superseded_by in it.relevant_ids
+    # Jeder aktuelle Artikel ist mindestens einmal Ziel einer Frage.
+    targets = {r for it in items for r in it.relevant_ids}
+    assert {a.id for a in kb.values() if a.status == "current"} <= targets
