@@ -66,6 +66,10 @@ class RetrievalItem(BaseModel):
     id: str
     question: str
     relevant_ids: list[str]
+    # Abschnitt des Artikels, aus dem die Frage erzeugt wurde (für Chunk-Level-Recall).
+    source_section: str | None = None
+    # Veraltete Artikel, die zum Thema passen, aber NICHT gefunden werden sollten.
+    distractor_ids: list[str] = Field(default_factory=list)
 
 
 # --- Agent-Schnittstelle ------------------------------------------------------------

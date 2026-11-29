@@ -151,6 +151,7 @@ profiles:
       triage: [gpt-mini, or-gpt-mini]
       agent: [gpt-large, or-gpt-large]
       judge: [gpt-large, or-gpt-large]
+      generate: [gpt-mini, or-gpt-mini]   # synthetische Daten (Phase 1)
       embedding: [oai-embed-small]
 
   offline:
@@ -159,6 +160,7 @@ profiles:
       triage: [ollama-small, lizard-default, lizard-caterpillar]
       agent: [lizard-default, lizard-caterpillar, ollama-tools]
       judge: [ollama-tools, lizard-default]
+      generate: [lizard-caterpillar, lizard-default, ollama-tools]   # lokal, kostenlos
       embedding: [ollama-embed]
 
   hybrid:
@@ -167,6 +169,7 @@ profiles:
       triage: [ollama-small, lizard-default]
       agent: [gpt-large, or-gpt-large, lizard-default, ollama-tools]
       judge: [gpt-large, or-gpt-large]
+      generate: [gpt-mini, or-gpt-mini]
       embedding: [ollama-embed]
 
 defaults:

@@ -9,3 +9,6 @@ node_modules/
 .mypy_cache/
 .ruff_cache/
 .pytest_cache/
+
+# Generator-Cache (Zwischenstand, wird aus generated.yaml neu aufgebaut)
+evals/datasets/retrieval/.generated-cache.jsonl
