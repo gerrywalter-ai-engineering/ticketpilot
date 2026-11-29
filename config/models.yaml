@@ -125,7 +125,7 @@ models:
   # Tool-Calling wird emuliert, strukturierte Ausgabe per Prompt + Validierung.
   lizard-default:
     provider: lizard
-    model: default
+    model: auto
     model_env: LIZARD_MODEL
     supports_tools: false
     structured: prompt
@@ -133,7 +133,7 @@ models:
 
   lizard-caterpillar:
     provider: lizard_caterpillar
-    model: default
+    model: auto
     model_env: LIZARD_CATERPILLAR_MODEL
     supports_tools: false
     structured: prompt

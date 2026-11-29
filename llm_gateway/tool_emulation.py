@@ -77,19 +77,15 @@ def parse_emulated(text: str | None, tools: list[ToolSpec]) -> tuple[str | None,
     if not text:
         raise ValueError("leere Antwort")
     data = extract_json(text)
-    if not isinstance(data, dict):
-        raise ValueError("Antwort ist kein JSON-Objekt")
+    by_name = {t.name: t for t in tools}
 
-    if "final" in data and "tool_calls" not in data:
+    if isinstance(data, dict) and "final" in data and "tool_calls" not in data:
         if not isinstance(data["final"], str):
             raise ValueError("'final' muss ein String sein")
         return data["final"], []
 
-    calls_raw = data.get("tool_calls")
-    if not isinstance(calls_raw, list) or not calls_raw:
-        raise ValueError("erwartet 'tool_calls' (nicht-leere Liste) oder 'final'")
+    calls_raw = _normalize_calls(data, by_name)
 
-    by_name = {t.name: t for t in tools}
     calls: list[ToolCall] = []
     for c in calls_raw:
         if not isinstance(c, dict) or "name" not in c:
@@ -97,7 +93,7 @@ def parse_emulated(text: str | None, tools: list[ToolSpec]) -> tuple[str | None,
         tool = by_name.get(c["name"])
         if tool is None:
             raise ValueError(f"unbekanntes Tool '{c['name']}', erlaubt: {sorted(by_name)}")
-        args = c.get("arguments", {})
+        args = c.get("arguments", c.get("parameters", {}))
         if not isinstance(args, dict):
             raise ValueError(f"'arguments' für '{tool.name}' muss ein Objekt sein")
         try:
@@ -106,6 +102,39 @@ def parse_emulated(text: str | None, tools: list[ToolSpec]) -> tuple[str | None,
             raise ValueError(f"ungültige Argumente für '{tool.name}': {e.message}") from e
         calls.append(ToolCall(id=f"emu_{uuid.uuid4().hex[:12]}", name=tool.name, arguments=args))
     return None, calls
+
+
+def _normalize_calls(data: Any, by_name: dict[str, ToolSpec]) -> list[Any]:
+    """Bringt die Formate, die kleine lokale Modelle tatsächlich ausgeben, auf eine Liste
+    von {"name", "arguments"}. Die Argumente werden danach trotzdem streng validiert.
+
+    Akzeptiert:
+      {"tool_calls": [...]}                       Standardprotokoll
+      {"name": "x", "arguments"|"parameters": {}}  Llama-3.x-Format
+      {"<toolname>": {...}}                        Kurzform (genau ein Schlüssel = Toolname)
+      [ ... ]                                      Liste eines der obigen Formate
+    """
+    if isinstance(data, list):
+        if not data:
+            raise ValueError("erwartet 'tool_calls' (nicht-leere Liste) oder 'final'")
+        out: list[Any] = []
+        for item in data:
+            out.extend(_normalize_calls(item, by_name))
+        return out
+    if not isinstance(data, dict):
+        raise ValueError("Antwort ist kein JSON-Objekt")
+    if "tool_calls" in data:
+        calls = data["tool_calls"]
+        if not isinstance(calls, list) or not calls:
+            raise ValueError("erwartet 'tool_calls' (nicht-leere Liste) oder 'final'")
+        return calls
+    if "name" in data and ("arguments" in data or "parameters" in data):
+        return [data]
+    if len(data) == 1:
+        (key, value), = data.items()
+        if key in by_name:
+            return [{"name": key, "arguments": value}]
+    raise ValueError("erwartet 'tool_calls' (nicht-leere Liste) oder 'final'")
 
 
 def _loads(raw: Any) -> Any:

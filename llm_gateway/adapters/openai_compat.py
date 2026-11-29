@@ -31,8 +31,23 @@ class OpenAICompatAdapter:
         self.name = provider.name
         self._client = client
         self._http_client = http_client
+        self._auto_model: str | None = None
 
     # --- Client ---------------------------------------------------------------
+
+    def model_name(self, model: ModelConfig) -> str:
+        """Konkreter Modellname. `auto` = erstes Modell aus GET /models (z. B. lizard-llm,
+        das immer genau ein geladenes Modell bedient). Wird pro Adapter gecacht."""
+        name = model.resolved_model()
+        if name != "auto":
+            return name
+        if self._auto_model is None:
+            listing = self._call(lambda: self._get_client().models.list())
+            ids = [m.id for m in listing.data]
+            if not ids:
+                raise ProviderError(self.name, "no_model_loaded", retryable=False)
+            self._auto_model = ids[0]
+        return self._auto_model
 
     def _get_client(self) -> OpenAI:
         if self._client is None:
@@ -80,7 +95,7 @@ class OpenAICompatAdapter:
         timeout_s: float,
     ) -> RawResult:
         kwargs: dict[str, Any] = {
-            "model": model.resolved_model(),
+            "model": self.model_name(model),
             "messages": messages,
             "timeout": timeout_s,
         }
@@ -116,6 +131,7 @@ class OpenAICompatAdapter:
             tool_calls=tool_calls,
             usage=usage,
             cost_usd=self._extract_cost(resp.usage),
+            model_name=kwargs["model"],
         )
 
     def embed(
@@ -123,7 +139,7 @@ class OpenAICompatAdapter:
     ) -> tuple[list[list[float]], Usage]:
         resp = self._call(
             lambda: self._get_client().embeddings.create(
-                model=model.resolved_model(), input=texts, timeout=timeout_s
+                model=self.model_name(model), input=texts, timeout=timeout_s
             )
         )
         vectors = [d.embedding for d in sorted(resp.data, key=lambda d: d.index)]

@@ -180,6 +180,7 @@ class Gateway:
             )
 
         raw = call(send_msgs)
+        model_name = raw.model_name or model.resolved_model()
         usage = Usage(raw.usage.input_tokens, raw.usage.output_tokens)
         cost = raw.cost_usd
         text: str | None = raw.text
@@ -223,7 +224,7 @@ class Gateway:
             cost_usd=cost,
             latency_ms=0,
             provider=model.provider,
-            model=model.resolved_model(),
+            model=model_name,
             model_key=model.key,
             tool_calling="emulated" if emulate else ("native" if tools else "none"),
         )

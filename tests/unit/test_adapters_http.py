@@ -125,7 +125,13 @@ def test_ollama_native_tools_and_temperature(config: GatewayConfig) -> None:
 )
 def test_lizard_engines_use_openai_protocol(config: GatewayConfig, provider: str, model: str,
                                             port: int) -> None:
-    a, rec = make(config, provider, respond(body=completion("lizard")))
+    def responder(request: httpx2.Request) -> httpx2.Response:
+        if request.url.path.endswith("/models"):
+            return httpx2.Response(200, json={"object": "list", "data": [
+                {"id": "m1", "object": "model", "created": 0, "owned_by": "lizard"}]})
+        return httpx2.Response(200, json=completion("lizard"))
+
+    a, rec = make(config, provider, responder)
     r = a.chat(config.models[model], MSG, tools=None, response_format=None, temperature=0.0,
                max_tokens=None, timeout_s=5)
     assert rec.url == f"http://127.0.0.1:{port}/v1/chat/completions"
@@ -199,3 +205,28 @@ def test_embeddings_sorted_by_index(config: GatewayConfig) -> None:
     assert rec.url == "http://127.0.0.1:11434/v1/embeddings"
     assert vectors == [[1.0], [2.0]]
     assert usage.input_tokens == 4
+
+
+def test_model_auto_resolves_from_models_endpoint_once(config: GatewayConfig) -> None:
+    def responder(request: httpx2.Request) -> httpx2.Response:
+        if request.url.path.endswith("/models"):
+            return httpx2.Response(200, json={"object": "list", "data": [
+                {"id": "llama-3.2-3b-instruct", "object": "model", "created": 0, "owned_by": "lizard"},
+            ]})
+        return httpx2.Response(200, json=completion("ok"))
+
+    a, rec = make(config, "lizard", responder)
+    assert config.models["lizard-default"].resolved_model() == "auto"
+    for _ in range(2):
+        r = a.chat(config.models["lizard-default"], MSG, tools=None, response_format=None,
+                   temperature=None, max_tokens=None, timeout_s=5)
+    assert rec.body["model"] == "llama-3.2-3b-instruct"
+    assert r.model_name == "llama-3.2-3b-instruct"
+    assert [q.url.path for q in rec.requests].count("/v1/models") == 1  # gecacht
+
+
+def test_model_auto_without_loaded_model(config: GatewayConfig) -> None:
+    a, _ = make(config, "lizard", respond(body={"object": "list", "data": []}))
+    with pytest.raises(ProviderError, match="no_model_loaded"):
+        a.chat(config.models["lizard-default"], MSG, tools=None, response_format=None,
+               temperature=None, max_tokens=None, timeout_s=5)

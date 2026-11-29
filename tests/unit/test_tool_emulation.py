@@ -84,3 +84,27 @@ def test_existing_system_prompt_is_extended_not_replaced() -> None:
 
 def test_extract_json_array_and_trailing_text() -> None:
     assert extract_json('[1, 2] und Rest') == [1, 2]
+
+
+@pytest.mark.parametrize(
+    "raw",
+    [
+        '{"name": "get_customer", "parameters": {"email": "a@b.de"}}',            # Llama 3.x
+        '{"name": "get_customer", "arguments": {"email": "a@b.de"}}',
+        '```\n{"get_customer": {\n  "email": "a@b.de"\n}}\n```',                 # Kurzform (lizard 1B)
+        '[{"name": "get_customer", "arguments": {"email": "a@b.de"}}]',           # Liste
+    ],
+)
+def test_lenient_formats_of_small_models(raw: str) -> None:
+    _, calls = parse_emulated(raw, [TOOL])
+    assert [(c.name, c.arguments) for c in calls] == [("get_customer", {"email": "a@b.de"})]
+
+
+def test_lenient_formats_still_validate_arguments() -> None:
+    with pytest.raises(ValueError, match="ungültige Argumente"):
+        parse_emulated('{"get_customer": {"mail": "a@b.de"}}', [TOOL])
+
+
+def test_unknown_single_key_is_not_a_tool_call() -> None:
+    with pytest.raises(ValueError, match="erwartet 'tool_calls'"):
+        parse_emulated('{"answer": "hi"}', [TOOL])

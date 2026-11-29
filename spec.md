@@ -166,6 +166,22 @@ class LLMResponse:
 
 **lizard-llm:** Laut README spricht die lokale API OpenAI (`/v1/chat/completions`, `/v1/responses`, `/v1/models`) und Ollama (`/api/chat`). Darum ist `LizardAdapter` im Kern `OpenAIAdapter` mit `base_url = LIZARD_BASE_URL` und Dummy-Key. **Noch zu prüfen:** Tool-Calling (`tools` im Request), JSON-Schema-Ausgabe (`response_format`), Embeddings (`/v1/embeddings` steht nicht in der README) und Usage-Felder. Was fehlt, übernimmt das Gateway: Tool-Calling-Emulation, JSON-Validierung mit Retry, Embeddings über Ollama. Der Contract-Test-Satz (s. u.) zeigt, was lizard-llm nativ kann. Fehlende Fähigkeiten sind gleichzeitig konkrete Feature-Ideen für lizard-llm.
 
+**Befund lizard-native (Contract-Tests, 2026-11-29, Onboarding-App, `llama-3-2-1b-instruct` Q4_K_M, i7-1165G7):**
+
+| Fähigkeit | Ergebnis | Folge im Gateway |
+|---|---|---|
+| `/v1/chat/completions`, `finish_reason`, Usage | ✅ 0,2–3 s pro Antwort | nativ |
+| `temperature` | ✅ | nativ |
+| `tools` | ⚠️ wird ignoriert, Antwort als Text | Tool-Calling-Emulation (`supports_tools: false`) |
+| `response_format` (`json_object`) | ⚠️ wird ignoriert | Schema im Prompt + Validierung (`structured: prompt`) |
+| `/v1/embeddings` | ❌ 404 | Embeddings über Ollama |
+| `/api/chat` (Ollama-Format) | ❌ 404 auf dem Engine-Port | nicht benötigt |
+| Modellname | nur die konkrete ID, kein Alias | `model: auto` liest die ID aus `/v1/models` |
+
+- Kleine Modelle schreiben Tool-Aufrufe in eigenen Formaten (`{"<tool>": {...}}`, Llama-Format `{"name", "parameters"}`). Der Parser akzeptiert diese Formate, validiert die Argumente aber weiter streng gegen das Tool-Schema.
+- Es ist immer nur **eine Engine gleichzeitig** geladen (CLI: „Another CLI model load/run is active“). Der Fallback lizard native → caterpillar in der Kette hilft also nur, wenn die jeweils andere Engine gerade läuft. Den echten Offline-Fallback liefert Ollama.
+- Über `lizard-llm serve` (CLI) endete auf diesem Rechner jede native Generierung mit HTTP 500 `terminal_reason_unavailable`, mit GPU-Hybrid und mit `--cpu-only`. Über die Onboarding-App (Runner `lizard-native-runner-avx2.exe`) funktioniert dieselbe Engine einwandfrei. Hinweis für lizard-llm: Die Launch-Konfiguration von CLI und App weicht ab.
+
 ### Profile
 ```yaml
 # config/models.yaml (Ausschnitt, Modell-IDs bei Projektstart gegen die aktuelle Modellliste prüfen)

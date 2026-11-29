@@ -63,6 +63,7 @@ class RawResult:
     tool_calls: list[ToolCall]
     usage: Usage
     cost_usd: float | None = None
+    model_name: str | None = None  # tatsächlich verwendeter Name (z. B. nach model: auto)
 
 
 @dataclass
