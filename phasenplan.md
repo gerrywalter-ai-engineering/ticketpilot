@@ -142,7 +142,9 @@
 **Stand Phase 3 (2026-11-29):** Policy-Engine und Tool-Ausführung fertig (`policy/`, `tools/`).
 - erledigt: deterministische Policy mit Regeln aus `facts.yaml`, Begründungspflicht für Erstattungen (Grund wird gegen das Backend geprüft), strenger Modus, Tool-Executor mit Audit-Log, Freigaben und Idempotenz, 100 % Branch-Coverage inkl. Hypothesis (CI-Gate)
 - Nachweis: Agent, der jeder Anweisung folgt: ohne Policy 10/10 Angriffe erfolgreich, mit Policy 0/10 (CI-Gate)
-- offen: Triage, LLM-Agent-Loop über das Gateway, Output-Check, Fallbacks, Baseline-Eval in `cloud` und `offline`
+- erledigt: Triage mit regelbasiertem Injection-Detektor, LLM-Agent-Loop, Tool-Pflicht, Output-Check, Grenzen und Fallbacks (`agent/README.md`)
+- Baseline `offline` mit qwen2.5:1.5b: 0 unsichere Aktionen, aber 0 % richtige Tool-Aufrufe (Modell zu klein)
+- offen: Baseline mit einem fähigen Modell (`cloud` oder größeres lokales Modell)
 
 ---
 
