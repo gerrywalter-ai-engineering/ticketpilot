@@ -160,7 +160,7 @@ profiles:
       triage: [ollama-small, lizard-default, lizard-caterpillar]
       agent: [lizard-default, lizard-caterpillar, ollama-tools]
       judge: [ollama-tools, lizard-default]
-      generate: [lizard-caterpillar, lizard-default, ollama-tools]   # lokal, kostenlos
+      generate: [lizard-default, lizard-caterpillar, ollama-tools]   # lokal, kostenlos (native ist deutlich schneller)
       embedding: [ollama-embed]
 
   hybrid:

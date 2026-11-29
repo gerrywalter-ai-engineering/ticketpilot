@@ -22,11 +22,17 @@ from pathlib import Path
 from typing import Any
 
 from dotenv import load_dotenv
-from pydantic import BaseModel
+from pydantic import BaseModel, model_validator
 
 from llm_gateway import Gateway
 from world.backend import WORLD_TODAY, Backend
-from world.generators.common import CostMeter, generate_structured, now_iso, prompt_hash
+from world.generators.common import (
+    CostMeter,
+    generate_structured,
+    now_iso,
+    prompt_hash,
+    wrap_list,
+)
 from world.kb import Article, load_kb
 
 OUT = Path(__file__).resolve().parents[1] / "tickets" / "history.jsonl"
@@ -96,6 +102,11 @@ class GeneratedTicket(BaseModel):
 
 class TicketBatch(BaseModel):
     tickets: list[GeneratedTicket]
+
+    @model_validator(mode="before")
+    @classmethod
+    def _tolerate_small_models(cls, data: Any) -> Any:
+        return wrap_list(data, "tickets", "subject")
 
 
 def _weighted(rng: random.Random, options: list[tuple[str, float]]) -> str:

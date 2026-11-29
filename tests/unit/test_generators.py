@@ -152,3 +152,17 @@ def test_generators_default_to_local_profile() -> None:
 
     assert '"offline"' in inspect.getsource(retrieval.main)
     assert '"offline"' in inspect.getsource(tickets.main)
+
+
+def test_batches_tolerate_formats_of_small_models() -> None:
+    q = {"section": "Ablauf", "question": "Wie lange kann ich das Team-Abo kostenlos testen?"}
+    assert len(retrieval.QuestionBatch.model_validate([q, q]).questions) == 2  # nackte Liste
+    assert len(retrieval.QuestionBatch.model_validate(q).questions) == 1       # einzelnes Objekt
+    t = {"id": "T0001", "subject": "Hallo", "body": "x" * 50, "reply": "y" * 50}
+    assert tickets.TicketBatch.model_validate([t]).tickets[0].id == "T0001"
+    assert tickets.TicketBatch.model_validate(t).tickets[0].id == "T0001"
+    import pytest
+    from pydantic import ValidationError
+
+    with pytest.raises(ValidationError):  # Unsinn bleibt Unsinn
+        retrieval.QuestionBatch.model_validate({"foo": "bar"})

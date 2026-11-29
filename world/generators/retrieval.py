@@ -24,10 +24,17 @@ from typing import Any
 
 import yaml
 from dotenv import load_dotenv
-from pydantic import BaseModel
+from pydantic import BaseModel, model_validator
 
 from llm_gateway import Gateway
-from world.generators.common import CostMeter, generate_structured, normalize, now_iso, prompt_hash
+from world.generators.common import (
+    CostMeter,
+    generate_structured,
+    normalize,
+    now_iso,
+    prompt_hash,
+    wrap_list,
+)
 from world.kb import Article, load_kb
 
 OUT = Path(__file__).resolve().parents[2] / "evals" / "datasets" / "retrieval" / "generated.yaml"
@@ -48,6 +55,11 @@ class Question(BaseModel):
 
 class QuestionBatch(BaseModel):
     questions: list[Question]
+
+    @model_validator(mode="before")
+    @classmethod
+    def _tolerate_small_models(cls, data: Any) -> Any:
+        return wrap_list(data, "questions", "question")
 
 
 def pick_sections(article: Article, per_article: int) -> list[tuple[str, str]]:
@@ -182,7 +194,8 @@ def main() -> int:
     args = ap.parse_args()
     result = generate(Gateway(profile=args.profile), per_article=args.per_article,
                       workers=args.workers, limit=args.limit, timeout_s=args.timeout)
-    write(result)
+    if result["items"]:
+        write(result)  # nie eine leere Datei hinterlassen
     print(f"Artikel fertig: {result['articles_done']}/{result['articles_total']}, "
           f"Fragen: {len(result['items'])} -> {OUT}")
     print(f"Letzter Lauf: {result['cost']}")

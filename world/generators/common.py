@@ -21,6 +21,20 @@ from llm_gateway import Gateway, LLMResponse
 T = TypeVar("T", bound=BaseModel)
 
 
+def wrap_list(data: Any, key: str, item_marker: str) -> Any:
+    """Toleriert die Formate kleiner lokaler Modelle für eine Liste unter `key`.
+
+    Akzeptiert `[...]` (nackte Liste) und `{item_marker: ...}` (ein einzelnes Element)
+    und macht daraus `{key: [...]}`. Alles andere bleibt unverändert und wird danach
+    normal (streng) validiert.
+    """
+    if isinstance(data, list):
+        return {key: data}
+    if isinstance(data, dict) and key not in data and item_marker in data:
+        return {key: [data]}
+    return data
+
+
 def prompt_hash(*parts: str) -> str:
     return hashlib.sha256("\n\x1e\n".join(parts).encode()).hexdigest()[:12]
 
