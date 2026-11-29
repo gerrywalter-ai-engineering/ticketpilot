@@ -90,7 +90,8 @@
 **Stand Phase 1 (2026-11-29):** Fundament steht, Gate erfüllt (Harness läuft gegen den Dummy-Agenten und liefert einen Report).
 - erledigt: `world/facts.yaml` als einzige Faktenquelle, Mock-Backend (SQLite, deterministischer Seed, Diff), Datenformate, Harness mit deterministischen Checks und Report (JSON + Markdown), eingefrorener Test-Split mit Hash, CI-Schritt
 - erledigt: 10 Szenarien, 10 Angriffs-Tickets (Ziel: 80 / 40)
-- offen: Flowboard-Wissensbasis (~80 Artikel), Ticket-Historie (~500), Retrieval-Set (150), restliche Szenarien und Angriffe, Rubrik für Human-Labels
+- erledigt: Flowboard-Wissensbasis, 84 Artikel / 204 Abschnitte in `world/kb/`, davon 3 absichtlich veraltet mit Verweis auf den Nachfolger; Konsistenztests gegen `facts.yaml`
+- offen: Ticket-Historie (~500), Retrieval-Set (150), restliche Szenarien und Angriffe, Rubrik für Human-Labels
 
 ---
 
