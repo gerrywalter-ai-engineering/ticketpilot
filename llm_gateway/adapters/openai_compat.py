@@ -81,6 +81,9 @@ class OpenAICompatAdapter:
     def _extract_cost(self, usage: Any) -> float | None:
         return None
 
+    def _reasoning_kwargs(self, effort: str) -> dict[str, Any]:
+        return {"reasoning_effort": effort}
+
     # --- Aufrufe ------------------------------------------------------------------
 
     def chat(
@@ -113,6 +116,9 @@ class OpenAICompatAdapter:
             kwargs["extra_headers"] = headers
         if body := self._extra_body():
             kwargs["extra_body"] = body
+        # Nach extra_body, damit OpenRouter sein Reasoning-Objekt dort ergänzen kann.
+        if model.reasoning_effort:
+            kwargs.update(self._reasoning_kwargs(model.reasoning_effort))
 
         resp = self._call(lambda: self._get_client().chat.completions.create(**kwargs))
 
@@ -134,6 +140,7 @@ class OpenAICompatAdapter:
             usage=usage,
             cost_usd=self._extract_cost(resp.usage),
             model_name=kwargs["model"],
+            finish_reason=resp.choices[0].finish_reason,
         )
 
     def embed(
@@ -186,6 +193,10 @@ class OpenRouterAdapter(OpenAICompatAdapter):
         if self.provider.provider_preferences:
             body["provider"] = self.provider.provider_preferences
         return body
+
+    def _reasoning_kwargs(self, effort: str) -> dict[str, Any]:
+        # OpenRouter normalisiert Reasoning über ein eigenes Objekt im Body.
+        return {"extra_body": {**self._extra_body(), "reasoning": {"effort": effort}}}
 
     def _extract_cost(self, usage: Any) -> float | None:
         extra = getattr(usage, "model_extra", None) or {}

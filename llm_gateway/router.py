@@ -227,6 +227,7 @@ class Gateway:
             model=model_name,
             model_key=model.key,
             tool_calling="emulated" if emulate else ("native" if tools else "none"),
+            finish_reason=raw.finish_reason,
         )
 
     # --- Embeddings ---------------------------------------------------------------

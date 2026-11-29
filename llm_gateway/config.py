@@ -52,6 +52,9 @@ class ModelConfig(BaseModel):
     # Erzwingt einen festen Wert, egal was der Aufrufer verlangt
     # (lizard caterpillar akzeptiert nur deterministisches Sampling, temperature=0).
     fixed_temperature: float | None = None
+    # Reasoning-Modelle (gpt-5-Familie): steuert, wie viele Tokens ins interne Nachdenken
+    # gehen. Ohne Begrenzung kann ein kleines max_tokens komplett dafür draufgehen.
+    reasoning_effort: Literal["minimal", "low", "medium", "high"] | None = None
     supports_vision: bool = False
     context_window: int = 8192
     price_in: float = 0.0

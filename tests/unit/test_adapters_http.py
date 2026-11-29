@@ -244,3 +244,29 @@ def test_caterpillar_always_gets_temperature_zero(config: GatewayConfig) -> None
         a.chat(config.models["lizard-caterpillar"], MSG, tools=None, response_format=None,
                temperature=requested, max_tokens=None, timeout_s=5)
         assert rec.body["temperature"] == 0.0
+
+
+def test_openai_sends_reasoning_effort_and_returns_finish_reason(config: GatewayConfig) -> None:
+    body = completion("")
+    body["choices"][0]["finish_reason"] = "length"
+    a, rec = make(config, "openai", respond(body=body))
+    r = a.chat(config.models["gpt-mini"], MSG, tools=None, response_format=None,
+               temperature=None, max_tokens=200, timeout_s=5)
+    assert rec.body["reasoning_effort"] == "minimal"
+    assert r.finish_reason == "length"
+
+
+def test_openrouter_reasoning_effort_keeps_provider_preferences(config: GatewayConfig) -> None:
+    a, rec = make(config, "openrouter", respond())
+    a.chat(config.models["or-gpt-large"], MSG, tools=None, response_format=None,
+           temperature=None, max_tokens=None, timeout_s=5)
+    assert rec.body["reasoning"] == {"effort": "low"}
+    assert rec.body["provider"]["only"] == ["openai"]
+    assert "reasoning_effort" not in rec.body
+
+
+def test_local_models_get_no_reasoning_effort(config: GatewayConfig) -> None:
+    a, rec = make(config, "ollama", respond())
+    a.chat(config.models["ollama-small"], MSG, tools=None, response_format=None,
+           temperature=0.0, max_tokens=None, timeout_s=5)
+    assert "reasoning_effort" not in rec.body

@@ -51,6 +51,7 @@ models:
     model: gpt-5
     supports_tools: true
     structured: json_schema
+    reasoning_effort: low
     supports_temperature: false   # Reasoning-Modelle akzeptieren nur die Standard-Temperatur
     supports_vision: true
     context_window: 400000
@@ -62,6 +63,7 @@ models:
     model: gpt-5-mini
     supports_tools: true
     structured: json_schema
+    reasoning_effort: minimal
     supports_temperature: false
     supports_vision: true
     context_window: 400000
@@ -80,6 +82,7 @@ models:
     model: openai/gpt-5
     supports_tools: true
     structured: json_schema
+    reasoning_effort: low
     supports_temperature: false
     supports_vision: true
     context_window: 400000
@@ -91,6 +94,7 @@ models:
     model: openai/gpt-5-mini
     supports_tools: true
     structured: json_schema
+    reasoning_effort: minimal
     supports_temperature: false
     supports_vision: true
     context_window: 400000

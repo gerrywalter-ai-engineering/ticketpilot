@@ -64,6 +64,7 @@ class RawResult:
     usage: Usage
     cost_usd: float | None = None
     model_name: str | None = None  # tatsächlich verwendeter Name (z. B. nach model: auto)
+    finish_reason: str | None = None
 
 
 @dataclass
@@ -78,6 +79,7 @@ class LLMResponse:
     model: str
     model_key: str
     tool_calling: Literal["native", "emulated", "none"] = "none"
+    finish_reason: str | None = None
     attempts: list[Attempt] = field(default_factory=list)
 
     @property
