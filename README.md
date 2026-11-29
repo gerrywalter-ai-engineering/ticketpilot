@@ -12,8 +12,9 @@ Support-Agent für ein fiktives SaaS-Produkt mit **Guardrails, Evals und Observa
 |---|---|---|---|
 | Ollama | `qwen2.5:1.5b`, `nomic-embed-text` | 4/4 (Chat, natives Tool-Calling, Struktur, Embeddings) | 0,7–1,6 s pro Antwort |
 | lizard-llm native | `llama-3-2-1b-instruct` (Onboarding-App) | 3/3 (Chat, emuliertes Tool-Calling, Struktur) | `tools`/`response_format` werden ignoriert, Gateway emuliert |
-| lizard-llm caterpillar | – | ausstehend | Port öffnet sich erst mit dem Fix aus [lizard-llm-community#1](https://github.com/gerrywalter-ai-engineering/lizard-llm-community/pull/1) in der App |
-| OpenAI / OpenRouter | – | ausstehend | API-Keys noch nicht gesetzt |
+| lizard-llm caterpillar | `qwen2.5-1.5b-instruct` (Community Edition mit Fix aus [lizard-llm-community#1](https://github.com/gerrywalter-ai-engineering/lizard-llm-community/pull/1)) | 3/3 (Chat, emuliertes Tool-Calling, Struktur) | kurze Antworten ~1 s, lange deutlich langsamer (CPU); `temperature` wird auf 0 korrigiert |
+| OpenAI | `gpt-5-mini`, `text-embedding-3-small` | 4/4 (Chat, natives Tool-Calling, Struktur, Embeddings) | `reasoning_effort` nötig, sonst frisst Reasoning das Token-Budget |
+| OpenRouter | – | ausstehend | API-Key noch nicht gesetzt |
 
 Offline-Tests mit gesperrtem Internet: 3/3. Tracing: Spans kommen in Langfuse 4.88 als Trace mit GENERATION inkl. Modell, Tokens und Kosten an.
 

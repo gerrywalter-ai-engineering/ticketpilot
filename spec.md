@@ -186,6 +186,9 @@ class LLMResponse:
 - caterpillar akzeptiert nur deterministisches Sampling (`temperature=0`, `top_p=1`). Das Gateway setzt dafür `fixed_temperature: 0.0` und sendet immer 0, egal was der Aufrufer verlangt.
 - In der Onboarding-App öffnet sich der Port 8014 nicht: Der Two-Token-Selbsttest (`src/ui/server.js`, `buildLocalEndpointHandlers().createCompletion`) reicht die Konfiguration ohne die Greedy-Korrektur weiter, die der Chat-Pfad in `src/lib/chat/engine-runtime.js` für caterpillar/ostrich anwendet. Der Test scheitert deshalb mit „Caterpillar currently accepts deterministic temperature=0 sampling“, und die App hält den Port geschlossen.
 - Über die CLI (`lizard-llm serve --provider caterpillar`) lief caterpillar mit `llama-3.2-3b-instruct` und antwortete protokollkonform (HTTP 200, `finish_reason`, Usage), aber nur mit 0,58 Tokens/s auf der CPU. Die Contract-Tests gegen caterpillar stehen noch aus, bis die App den Port öffnet.
+- **Nach dem Fix (lizard-llm-community#1, gemergt 2026-11-29):** Die Community Edition besteht den Two-Token-Test mit caterpillar (`model-load-check-passed`, 12,7 s) und öffnet Port 8014. Contract-Tests 3/3 mit `qwen2.5-1.5b-instruct` (Chat, emuliertes Tool-Calling, strukturierte Ausgabe). `temperature: 0.7` wird angenommen und intern auf 0 gesetzt. `tools`/`response_format` werden wie bei native ignoriert, `/v1/embeddings` fehlt. Kurze Antworten ~1 s, lange Antworten auf der CPU bis über eine Minute.
+
+**Befund OpenAI (2026-11-29):** Contract-Tests 4/4 mit `gpt-5-mini` und `text-embedding-3-small`. Reasoning-Modelle brauchen `reasoning_effort` pro Modell (Triage `minimal`, Agent `low`): Ohne diese Einstellung hat `gpt-5-mini` ein Budget von 200 Ausgabe-Tokens komplett fürs Reasoning verbraucht und leer geantwortet. Mit `minimal` kamen 14 Tokens und die richtige Antwort, etwa zwölfmal günstiger. Das Gateway gibt `finish_reason` weiter, damit ein Abbruch wegen Längenlimit sichtbar ist.
 
 ### Profile
 ```yaml

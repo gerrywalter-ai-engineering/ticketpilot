@@ -60,7 +60,7 @@
 
 ---
 
-**Stand Phase 0 (2026-11-29):** erledigt bis auf zwei Live-Checks. Gateway, Tests (77 Unit/Offline), CI, Compose und Langfuse-Tracing laufen. Live-Contract-Tests grün für Ollama (4/4) und lizard-llm native (3/3). Offen: caterpillar (wartet auf den Fix aus lizard-llm-community#1 in der App) sowie OpenAI/OpenRouter (API-Keys).
+**Stand Phase 0 (2026-11-29):** erledigt bis auf zwei Live-Checks. Gateway, Tests (77 Unit/Offline), CI, Compose und Langfuse-Tracing laufen. Live-Contract-Tests grün für Ollama (4/4) und lizard-llm native (3/3). Nachgezogen: caterpillar 3/3 (Community Edition mit Fix aus lizard-llm-community#1) und OpenAI 4/4. Offen: nur noch OpenRouter (API-Key).
 
 ---
 
