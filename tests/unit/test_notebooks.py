@@ -21,6 +21,10 @@ def test_notebook_uses_kaggle_profile_and_local_vllm() -> None:
     assert "--host\", \"127.0.0.1\"" in src  # vLLM nur auf localhost
     assert "--tensor-parallel-size\", \"2\"" in src and "\"--dtype\", \"half\"" in src
     assert "vllm==" in src  # Version gepinnt
+    # Kaggle nutzt Python 3.13, vLLM bekommt eine eigene 3.12-Umgebung und wird sofort geprüft.
+    assert "--python 3.12" in src and "[VLLM_PY, \"-m\", \"vllm.entrypoints" in src
+    assert "vLLM-Installation fehlgeschlagen" in src
+    assert "sys.executable, \"-m\", \"vllm" not in src
     assert "/kaggle/working/history.jsonl" in src
 
 

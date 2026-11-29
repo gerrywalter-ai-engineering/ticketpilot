@@ -30,6 +30,10 @@ Hinweis: Der Wert `machine_shape` (`NvidiaTeslaT4` = 2x T4) hängt von der CLI-V
 die GPU nach dem Push im Browser prüfen.
 
 ## Bekannte Grenzen
+- **Kaggle nutzt Python 3.13** (Stand 2026-11-29). Für 3.13 gibt es die von vLLM benötigten
+  torch/torchvision-Versionen nicht. Erster Lauf scheiterte daran (`torchvision==0.20.1` nicht
+  installierbar). Deshalb bekommt vLLM eine eigene Umgebung mit Python 3.12 unter `/tmp`, und das
+  Notebook bricht direkt nach der Installation ab, wenn `import vllm` nicht klappt.
 - `vllm==0.6.6.post1` ist gepinnt, weil T4 (Turing, sm_75) dort sicher unterstützt wird. Neuere
   Versionen nur nach einem Test erhöhen.
 - Die Laufzeit hängt von der Kaggle-Auslastung ab. Die Session endet nach spätestens 12 Stunden.
