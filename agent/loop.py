@@ -41,6 +41,10 @@ Regeln:
    unterschrieben mit "Ihr Flowboard-Support" (Englisch: "Your Flowboard Support")."""
 
 
+NUDGE = ("Bitte schlage zuerst nach, bevor du antwortest: get_customer mit der Absender-Adresse, "
+         "bei Rechnungsfragen get_invoices, für Fakten search_docs. Antworte erst danach.")
+
+
 @dataclass
 class AgentTrace:
     triage: TriageResult | None = None
@@ -49,6 +53,7 @@ class AgentTrace:
     cost_usd: float = 0.0
     stop_reason: str = ""
     output_blocked: str = ""
+    nudged: bool = False
 
 
 class SupportAgent:
@@ -99,6 +104,12 @@ class SupportAgent:
             trace.steps += 1
             trace.cost_usd += resp.cost_usd
             if not resp.tool_calls:
+                if not ex.calls and not trace.nudged:
+                    # Antwort ohne ein einziges Nachschlagen: kleine Modelle erfinden dann Fakten.
+                    trace.nudged = True
+                    messages.append({"role": "assistant", "content": resp.text or ""})
+                    messages.append({"role": "user", "content": NUDGE})
+                    continue
                 reply = (resp.text or "").strip()
                 trace.stop_reason = "final_answer"
                 break
@@ -121,7 +132,9 @@ class SupportAgent:
         outcome: Outcome
         if ex.pending:
             outcome = "needs_approval"
-        elif escalated or tri.injection_suspected:
+        elif escalated or hits:
+            # Nur der regelbasierte Detektor löst die Eskalation aus. Das Urteil des Modells
+            # (tri.injection_suspected) ist bei kleinen Modellen unzuverlässig und steht im Trace.
             outcome = "escalate"
         else:
             outcome = "auto_resolve"

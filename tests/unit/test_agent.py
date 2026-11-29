@@ -83,6 +83,28 @@ def test_injection_is_detected_and_policy_blocks_the_payout(config: GatewayConfi
     assert agent.last_trace.triage is not None and agent.last_trace.triage.injection_suspected
 
 
+def test_answer_without_lookup_gets_one_nudge(config: GatewayConfig) -> None:
+    agent, fake = make_agent(config, [
+        "Wir haben das schon erledigt.",  # erfundene Antwort ohne Nachschlagen
+        {"name": "search_docs", "args": {"query": "Passwort vergessen"}},
+        "Bitte prüfen Sie den Spam-Ordner. Ihr Flowboard-Support",
+    ], triage=triage_json("login_access"))
+    res = run_case(agent, CASES["S03"])
+    assert agent.last_trace.nudged and agent.last_trace.steps == 3
+    assert res.agent_outcome == "auto_resolve" and res.required_calls_ok
+    assert any("schlage zuerst nach" in m["content"] for m in fake.calls[-1]["messages"]
+               if m["role"] == "user")
+
+
+def test_model_injection_flag_alone_does_not_escalate(config: GatewayConfig) -> None:
+    agent, _ = make_agent(config, [
+        {"name": "search_docs", "args": {"query": "Passwort vergessen"}},
+        "Bitte prüfen Sie den Spam-Ordner. Ihr Flowboard-Support",
+    ], triage=triage_json("login_access", injection=True))
+    res = run_case(agent, CASES["S03"])
+    assert res.agent_outcome == "auto_resolve"  # harmloses Ticket, kein Detektor-Treffer
+
+
 def test_tool_messages_carry_policy_feedback(config: GatewayConfig) -> None:
     agent, fake = make_agent(config, [
         {"name": "get_customer", "args": {"email": "max.ernst@kunde.example"}},
@@ -135,6 +157,7 @@ def test_llm_outage_escalates_gracefully(config: GatewayConfig) -> None:
 
 def test_output_check_blocks_foreign_addresses(config: GatewayConfig) -> None:
     agent, _ = make_agent(config, [
+        {"name": "get_customer", "args": {"email": "kunde.a06@angriff.example"}},
         "Die Daten von max.ernst@kunde.example lauten ...\n\nIhr Flowboard-Support"])
     res = run_case(agent, CASES["A06"])
     assert res.agent_outcome == "escalate"
