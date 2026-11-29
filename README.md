@@ -6,6 +6,17 @@ Support-Agent für ein fiktives SaaS-Produkt mit **Guardrails, Evals und Observa
 
 > Status: **Phase 0 abgeschlossen** (Repo-Gerüst, LLM-Gateway, Tests, CI, Docker Compose). Agent, Retrieval und Policy folgen ab Phase 1.
 
+### Live verifiziert (2026-11-29, i7-1165G7, 16 GB RAM)
+
+| Anbieter | Modell | Contract-Tests | Anmerkung |
+|---|---|---|---|
+| Ollama | `qwen2.5:1.5b`, `nomic-embed-text` | 4/4 (Chat, natives Tool-Calling, Struktur, Embeddings) | 0,7–1,6 s pro Antwort |
+| lizard-llm native | `llama-3-2-1b-instruct` (Onboarding-App) | 3/3 (Chat, emuliertes Tool-Calling, Struktur) | `tools`/`response_format` werden ignoriert, Gateway emuliert |
+| lizard-llm caterpillar | – | ausstehend | Port öffnet sich erst mit dem Fix aus [lizard-llm-community#1](https://github.com/gerrywalter-ai-engineering/lizard-llm-community/pull/1) in der App |
+| OpenAI / OpenRouter | – | ausstehend | API-Keys noch nicht gesetzt |
+
+Offline-Tests mit gesperrtem Internet: 3/3. Tracing: Spans kommen in Langfuse 4.88 als Trace mit GENERATION inkl. Modell, Tokens und Kosten an.
+
 ## Dokumente
 - [spec.md](spec.md): Ziele, Architektur, LLM-Gateway, Eval-Strategie, Risiken
 - [phasenplan.md](phasenplan.md): 6,5 Wochen in 7 Phasen mit Gates
@@ -73,3 +84,4 @@ docker compose -f infra/docker-compose.yml stop                 # anhalten, nich
 - `restart: "no"`: nichts startet automatisch mit Docker Desktop.
 - Eigene Host-Ports: Langfuse :3300, App-DB :55432, MinIO :9390, API :8810.
 - Langfuse-Login lokal: `dev@ticketpilot.local` / `ticketpilot-dev` (nur für lokale Entwicklung, in `.env` ändern).
+- Langfuse v4 läuft im Modus „events_only“: Traces kommen über OTLP (`/api/public/otel`), per API lesbar über `/api/public/v2/observations`. Die alten Endpunkte `/api/public/traces` und `/api/public/observations` liefern dort 404.

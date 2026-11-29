@@ -60,6 +60,10 @@
 
 ---
 
+**Stand Phase 0 (2026-11-29):** erledigt bis auf zwei Live-Checks. Gateway, Tests (77 Unit/Offline), CI, Compose und Langfuse-Tracing laufen. Live-Contract-Tests grün für Ollama (4/4) und lizard-llm native (3/3). Offen: caterpillar (wartet auf den Fix aus lizard-llm-community#1 in der App) sowie OpenAI/OpenRouter (API-Keys).
+
+---
+
 ## Phase 1 – Fiktive Welt & Eval-Sets (≈ 1,5 Wochen) ⭐ wichtigste Phase
 
 **Aufgaben**
