@@ -34,6 +34,8 @@ die GPU nach dem Push im Browser prüfen.
   torch/torchvision-Versionen nicht. Erster Lauf scheiterte daran (`torchvision==0.20.1` nicht
   installierbar). Deshalb bekommt vLLM eine eigene Umgebung mit Python 3.12 unter `/tmp`, und das
   Notebook bricht direkt nach der Installation ab, wenn `import vllm` nicht klappt.
+- **transformers muss mitgepinnt werden** (`>=4.45.2,<4.48`). Ohne das installiert vLLM die neueste
+  Version, die mit torch 2.5 nicht läuft (`Qwen2Tokenizer has no attribute all_special_tokens_extended`).
 - `vllm==0.6.6.post1` ist gepinnt, weil T4 (Turing, sm_75) dort sicher unterstützt wird. Neuere
   Versionen nur nach einem Test erhöhen.
 - Die Laufzeit hängt von der Kaggle-Auslastung ab. Die Session endet nach spätestens 12 Stunden.
