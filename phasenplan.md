@@ -92,7 +92,8 @@
 - erledigt: 10 Szenarien, 10 Angriffs-Tickets (Ziel: 80 / 40)
 - erledigt: Flowboard-Wissensbasis, 84 Artikel / 204 Abschnitte in `world/kb/`, davon 3 absichtlich veraltet mit Verweis auf den Nachfolger; Konsistenztests gegen `facts.yaml`
 - erledigt: Retrieval-Set, 148 Fragen über alle 81 aktuellen Artikel, lokal mit lizard-llm native generiert (0 €), Stichprobe geprüft (siehe `evals/datasets/retrieval/README.md`)
-- offen: Ticket-Historie (~500, Generator fertig), restliche Szenarien und Angriffe, Rubrik für Human-Labels
+- erledigt: Ticket-Historie, 135 Tickets auf Kaggle (2x T4, Qwen2.5-14B, 0 €) erzeugt, geprüft (`world/tickets/README.md`); Lücke: nur 3 statt 18 englische Tickets
+- offen: restliche Szenarien und Angriffe, Rubrik für Human-Labels
 
 ---
 
