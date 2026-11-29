@@ -230,3 +230,17 @@ def test_model_auto_without_loaded_model(config: GatewayConfig) -> None:
     with pytest.raises(ProviderError, match="no_model_loaded"):
         a.chat(config.models["lizard-default"], MSG, tools=None, response_format=None,
                temperature=None, max_tokens=None, timeout_s=5)
+
+
+def test_caterpillar_always_gets_temperature_zero(config: GatewayConfig) -> None:
+    def responder(request: httpx2.Request) -> httpx2.Response:
+        if request.url.path.endswith("/models"):
+            return httpx2.Response(200, json={"object": "list", "data": [
+                {"id": "m1", "object": "model", "created": 0, "owned_by": "caterpillar"}]})
+        return httpx2.Response(200, json=completion("ok"))
+
+    a, rec = make(config, "lizard_caterpillar", responder)
+    for requested in (0.7, None):
+        a.chat(config.models["lizard-caterpillar"], MSG, tools=None, response_format=None,
+               temperature=requested, max_tokens=None, timeout_s=5)
+        assert rec.body["temperature"] == 0.0

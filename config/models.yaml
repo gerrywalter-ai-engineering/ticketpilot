@@ -135,6 +135,7 @@ models:
     provider: lizard_caterpillar
     model: auto
     model_env: LIZARD_CATERPILLAR_MODEL
+    fixed_temperature: 0.0   # caterpillar kann nur Greedy-Sampling (spekulativer Decode)
     supports_tools: false
     structured: prompt
     context_window: 8192

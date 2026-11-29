@@ -49,6 +49,9 @@ class ModelConfig(BaseModel):
     supports_tools: bool = False
     structured: StructuredMode = "prompt"
     supports_temperature: bool = True
+    # Erzwingt einen festen Wert, egal was der Aufrufer verlangt
+    # (lizard caterpillar akzeptiert nur deterministisches Sampling, temperature=0).
+    fixed_temperature: float | None = None
     supports_vision: bool = False
     context_window: int = 8192
     price_in: float = 0.0

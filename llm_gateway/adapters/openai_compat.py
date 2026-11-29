@@ -103,7 +103,9 @@ class OpenAICompatAdapter:
             kwargs["tools"] = [t.to_openai() for t in tools]
         if response_format:
             kwargs["response_format"] = response_format
-        if temperature is not None and model.supports_temperature:
+        if model.fixed_temperature is not None:
+            kwargs["temperature"] = model.fixed_temperature
+        elif temperature is not None and model.supports_temperature:
             kwargs["temperature"] = temperature
         if max_tokens is not None:
             kwargs[self._max_tokens_param()] = max_tokens

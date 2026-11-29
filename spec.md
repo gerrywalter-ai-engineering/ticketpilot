@@ -182,6 +182,11 @@ class LLMResponse:
 - Es ist immer nur **eine Engine gleichzeitig** geladen (CLI: „Another CLI model load/run is active“). Der Fallback lizard native → caterpillar in der Kette hilft also nur, wenn die jeweils andere Engine gerade läuft. Den echten Offline-Fallback liefert Ollama.
 - Über `lizard-llm serve` (CLI) endete auf diesem Rechner jede native Generierung mit HTTP 500 `terminal_reason_unavailable`, mit GPU-Hybrid und mit `--cpu-only`. Über die Onboarding-App (Runner `lizard-native-runner-avx2.exe`) funktioniert dieselbe Engine einwandfrei. Hinweis für lizard-llm: Die Launch-Konfiguration von CLI und App weicht ab.
 
+**Befund lizard caterpillar (2026-11-29):**
+- caterpillar akzeptiert nur deterministisches Sampling (`temperature=0`, `top_p=1`). Das Gateway setzt dafür `fixed_temperature: 0.0` und sendet immer 0, egal was der Aufrufer verlangt.
+- In der Onboarding-App öffnet sich der Port 8014 nicht: Der Two-Token-Selbsttest (`src/ui/server.js`, `buildLocalEndpointHandlers().createCompletion`) reicht die Konfiguration ohne die Greedy-Korrektur weiter, die der Chat-Pfad in `src/lib/chat/engine-runtime.js` für caterpillar/ostrich anwendet. Der Test scheitert deshalb mit „Caterpillar currently accepts deterministic temperature=0 sampling“, und die App hält den Port geschlossen.
+- Über die CLI (`lizard-llm serve --provider caterpillar`) lief caterpillar mit `llama-3.2-3b-instruct` und antwortete protokollkonform (HTTP 200, `finish_reason`, Usage), aber nur mit 0,58 Tokens/s auf der CPU. Die Contract-Tests gegen caterpillar stehen noch aus, bis die App den Port öffnet.
+
 ### Profile
 ```yaml
 # config/models.yaml (Ausschnitt, Modell-IDs bei Projektstart gegen die aktuelle Modellliste prüfen)
