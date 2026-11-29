@@ -5,6 +5,7 @@ from llm_gateway.adapters.openai_compat import (
     OpenAIAdapter,
     OpenAICompatAdapter,
     OpenRouterAdapter,
+    VllmAdapter,
     build_adapter,
 )
 
@@ -15,5 +16,6 @@ __all__ = [
     "OpenAIAdapter",
     "OpenAICompatAdapter",
     "OpenRouterAdapter",
+    "VllmAdapter",
     "build_adapter",
 ]

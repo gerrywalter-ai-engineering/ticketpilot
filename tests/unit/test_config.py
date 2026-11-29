@@ -107,3 +107,12 @@ def test_missing_config_file() -> None:
 )
 def test_is_local_url(url: str, local: bool) -> None:
     assert is_local_url(url) is local
+
+
+def test_kaggle_profile_is_local_vllm_only(config: GatewayConfig) -> None:
+    config.check_offline("kaggle")
+    prof = config.profiles["kaggle"]
+    assert prof.offline
+    for chain in prof.roles.values():
+        assert [config.models[k].provider for k in chain] == ["vllm"]
+    assert config.models["vllm-qwen14b"].structured == "json_schema"

@@ -44,6 +44,14 @@ providers:
     base_url_env: LIZARD_CATERPILLAR_BASE_URL
     network: local
 
+  # vLLM auf GPU, z. B. im Kaggle-Notebook (2x T4). Läuft dort auf localhost,
+  # die Daten verlassen das Notebook nicht (siehe notebooks/kaggle/).
+  vllm:
+    kind: vllm
+    base_url: http://127.0.0.1:8000/v1
+    base_url_env: VLLM_BASE_URL
+    network: local
+
 models:
   # --- OpenAI (primär online) ---
   gpt-large:
@@ -144,6 +152,15 @@ models:
     structured: prompt
     context_window: 8192
 
+  # --- vLLM (GPU, Kaggle) ---
+  vllm-qwen14b:
+    provider: vllm
+    model: Qwen/Qwen2.5-14B-Instruct-AWQ
+    model_env: VLLM_MODEL
+    supports_tools: false          # erst mit --enable-auto-tool-choice; für Generierung unnötig
+    structured: json_schema        # Guided Decoding: Format garantiert
+    context_window: 8192
+
 profiles:
   cloud:
     offline: false
@@ -171,6 +188,16 @@ profiles:
       judge: [gpt-large, or-gpt-large]
       generate: [gpt-mini, or-gpt-mini]
       embedding: [ollama-embed]
+
+
+  # GPU-Notebook (Kaggle, 2x T4): alles über den lokalen vLLM-Server im Notebook.
+  kaggle:
+    offline: true
+    roles:
+      generate: [vllm-qwen14b]
+      triage: [vllm-qwen14b]
+      agent: [vllm-qwen14b]
+      judge: [vllm-qwen14b]
 
 defaults:
   timeout_s: 60

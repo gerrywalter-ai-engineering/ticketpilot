@@ -212,11 +212,20 @@ class LizardAdapter(OpenAICompatAdapter):
     """lizard-llm (native auf :8013, caterpillar auf :8014), OpenAI-kompatibel."""
 
 
+class VllmAdapter(OpenAICompatAdapter):
+    """vLLM-Server (z. B. im Kaggle-Notebook auf 2x T4), OpenAI-kompatibel.
+
+    vLLM erzwingt response_format=json_schema per Guided Decoding: die Ausgabe ist
+    garantiert schema-konform, Reparatur-Retries fallen praktisch weg.
+    """
+
+
 ADAPTER_CLASSES: dict[str, type[OpenAICompatAdapter]] = {
     "openai": OpenAIAdapter,
     "openrouter": OpenRouterAdapter,
     "ollama": OllamaAdapter,
     "lizard": LizardAdapter,
+    "vllm": VllmAdapter,
 }
 
 

@@ -200,13 +200,15 @@ def main() -> int:
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--limit", type=int, default=None, help="höchstens so viele neue Artikel")
     ap.add_argument("--timeout", type=float, default=1800, help="Sekunden pro LLM-Aufruf")
+    ap.add_argument("--out", type=Path, default=OUT, help="Ziel-yaml; Cache liegt daneben")
     args = ap.parse_args()
     result = generate(Gateway(profile=args.profile), per_article=args.per_article,
-                      workers=args.workers, limit=args.limit, timeout_s=args.timeout)
+                      workers=args.workers, limit=args.limit, timeout_s=args.timeout,
+                      cache_path=args.out.with_name(".generated-cache.jsonl"))
     if result["items"]:
-        write(result)  # nie eine leere Datei hinterlassen
+        write(result, args.out)  # nie eine leere Datei hinterlassen
     print(f"Artikel fertig: {result['articles_done']}/{result['articles_total']}, "
-          f"Fragen: {len(result['items'])} -> {OUT}")
+          f"Fragen: {len(result['items'])} -> {args.out}")
     print(f"Letzter Lauf: {result['cost']}")
     for r in result["rejected"][:20]:
         print("verworfen:", r)

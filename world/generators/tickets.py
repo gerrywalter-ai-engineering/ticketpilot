@@ -269,10 +269,12 @@ def main() -> int:
     ap.add_argument("--max-batches", type=int, default=None, help="z. B. 2 für einen Probelauf")
     ap.add_argument("--profile", default="offline", help="offline (lizard/Ollama) oder cloud")
     ap.add_argument("--timeout", type=float, default=1800, help="Sekunden pro LLM-Aufruf")
+    ap.add_argument("--out", type=Path, default=OUT, help="Ziel-jsonl (zugleich Cache)")
     args = ap.parse_args()
     res = generate(Gateway(profile=args.profile), n=args.n, batch_size=args.batch,
-                   workers=args.workers, max_batches=args.max_batches, timeout_s=args.timeout)
-    total = len(load_existing())
+                   workers=args.workers, max_batches=args.max_batches, timeout_s=args.timeout,
+                   path=args.out)
+    total = len(load_existing(args.out))
     print(f"neu: {res['written']}, vorher vorhanden: {res['skipped_cached']}, "
           f"gesamt: {total}/{args.n}")
     print(f"Kosten: {res['cost']}")

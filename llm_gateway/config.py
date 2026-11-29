@@ -16,7 +16,7 @@ from llm_gateway.types import Network, StructuredMode
 
 DEFAULT_CONFIG_PATH = Path(__file__).resolve().parent.parent / "config" / "models.yaml"
 
-ProviderKind = Literal["openai", "openrouter", "ollama", "lizard"]
+ProviderKind = Literal["openai", "openrouter", "ollama", "lizard", "vllm"]
 
 
 class ProviderConfig(BaseModel):

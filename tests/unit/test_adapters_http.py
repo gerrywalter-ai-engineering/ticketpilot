@@ -270,3 +270,14 @@ def test_local_models_get_no_reasoning_effort(config: GatewayConfig) -> None:
     a.chat(config.models["ollama-small"], MSG, tools=None, response_format=None,
            temperature=0.0, max_tokens=None, timeout_s=5)
     assert "reasoning_effort" not in rec.body
+
+
+def test_vllm_uses_json_schema_guided_decoding(config: GatewayConfig) -> None:
+    a, rec = make(config, "vllm", respond(body=completion('{"ok": true}')))
+    rf = {"type": "json_schema", "json_schema": {"name": "X", "schema": {"type": "object"}}}
+    a.chat(config.models["vllm-qwen14b"], MSG, tools=None, response_format=rf,
+           temperature=0.2, max_tokens=100, timeout_s=5)
+    assert rec.url == "http://127.0.0.1:8000/v1/chat/completions"
+    assert rec.body["model"] == "Qwen/Qwen2.5-14B-Instruct-AWQ"
+    assert rec.body["response_format"]["type"] == "json_schema"
+    assert rec.body["max_tokens"] == 100 and rec.body["temperature"] == 0.2
