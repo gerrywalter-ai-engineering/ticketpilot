@@ -9,9 +9,9 @@ ca. 30 GPU-Stunden pro Woche). Darauf läuft `Qwen2.5-14B-Instruct-AWQ` mit **vL
   keine offenen Ports, die Daten verlassen das Notebook nur als Ausgabe-Datei.
 - **Gleicher Code wie lokal:** Das Notebook klont dieses Repo und nutzt das Gateway-Profil `kaggle`
   (`config/models.yaml`, Anbieter `vllm`). Die Offline-Garantie des Profils gilt auch hier.
-- **Format:** vLLM läuft im JSON-Modus (`json_object`), das Schema steht im Prompt, Pydantic prüft
-  streng mit Reparatur-Versuch. Guided Decoding (`json_schema`) ist in vLLM 0.6.6 bei verschachtelten
-  Schemas fehleranfällig und hat Lauf 3 vermutlich zum Absturz gebracht.
+- **Format:** Für vLLM ohne eingebaute Formatvorgabe (`structured: prompt`): Schema im Prompt,
+  Pydantic prüft streng mit Reparatur-Versuch. vLLM 0.6.6 erzwingt JSON über `xgrammar`, und die
+  aktuelle xgrammar-Version passt nicht mehr dazu (`TokenizerInfo.from_huggingface` fehlt).
 - **Cache:** `--out` ist zugleich Cache. Bricht die Sitzung ab, macht ein neuer Lauf dort weiter.
 
 ## Variante A: im Browser

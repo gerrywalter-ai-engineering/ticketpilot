@@ -158,9 +158,10 @@ models:
     model: Qwen/Qwen2.5-14B-Instruct-AWQ
     model_env: VLLM_MODEL
     supports_tools: false          # erst mit --enable-auto-tool-choice; für Generierung unnötig
-    # json_object statt json_schema: Guided Decoding in vLLM 0.6.6 ist bei verschachtelten
-    # Schemas ($ref) fehleranfällig. Schema steht im Prompt, Pydantic prüft, Reparatur-Retry.
-    structured: json_object
+    # prompt statt json_schema/json_object: vLLM 0.6.6 erzwingt jedes JSON-Format über xgrammar,
+    # und die aktuelle xgrammar-Version passt nicht mehr (TokenizerInfo.from_huggingface fehlt,
+    # Kaggle-Lauf 2026-11-30). Schema steht im Prompt, Pydantic prüft, Reparatur-Retry.
+    structured: prompt
     context_window: 8192
 
 profiles:
