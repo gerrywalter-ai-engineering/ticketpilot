@@ -109,6 +109,13 @@
 
 ---
 
+**Stand Phase 2 (2026-11-29):** Retrieval in-memory steht und ist gemessen (`retrieval/README.md`).
+- erledigt: Chunking (Abschnitte/feste Fenster), BM25 (Deutsch), Vektorsuche (Gateway-Embeddings, Cache), Hybrid per RRF, Abwertung veralteter Artikel, Retrieval-Eval mit Report
+- Ergebnis: hybrid · Abschnitte · ohne veraltet: R@1 0,939, R@5 1,000, MRR 0,967, Ablenker 0 % (lokal, 0 €). Gate R@5 ≥ 0,90 erfüllt, aber mit optimistischem, generiertem Fragenset
+- offen: Reranker, Postgres-Backend (FTS + pgvector), härteres kuratiertes Fragenset, Ticket-Historie als zweiter Index
+
+---
+
 ## Phase 3 – Agent-Loop & Policy-Engine (≈ 1 Woche)
 
 **Reihenfolge ist wichtig: Policy vor Agent.**

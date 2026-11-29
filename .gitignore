@@ -12,3 +12,6 @@ node_modules/
 
 # Generator-Cache (Zwischenstand, wird aus generated.yaml neu aufgebaut)
 evals/datasets/retrieval/.generated-cache.jsonl
+
+# Embedding-Cache (wird bei Bedarf neu berechnet)
+retrieval/.cache/
