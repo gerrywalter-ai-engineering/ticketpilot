@@ -12,6 +12,7 @@ vorhandene IDs werden übersprungen (Cache), ein Abbruch verliert also nichts.
 from __future__ import annotations
 
 import argparse
+import difflib
 import json
 import random
 import threading
@@ -60,18 +61,27 @@ DEFAULT_OUTCOMES = [("auto_resolve", 0.85), ("escalate", 0.15)]
 TONES = ["sachlich", "verärgert", "knapp", "ausführlich", "umgangssprachlich",
          "höflich"]
 
-SYSTEM = """Du schreibst realistische, bereits gelöste Support-Tickets für das Tool
-Flowboard, jeweils mit der Antwort des Supports. Regeln:
-- Verwende für Fakten (Preise, Fristen, Funktionen, Pläne) AUSSCHLIESSLICH den mitgegebenen
-  Artikel und die Kundendaten. Erfinde keine Funktionen, Preise oder Fristen.
-- Das Ticket ist aus Sicht des Kunden geschrieben, im angegebenen Tonfall und in der
-  angegebenen Sprache. Mit "tippfehler: ja" baue 2-3 natürliche Tippfehler ein.
-  Mit "zweites_anliegen: ja" enthält das Ticket zusätzlich eine kurze, thematisch andere Frage.
-- Die Antwort des Supports ist freundlich, korrekt und passt zum vorgegebenen Ausgang:
-  auto_resolve = Problem in der Antwort gelöst; needs_approval = Anliegen wird von einem
-  Mitarbeiter geprüft/freigegeben, keine feste Zusage; escalate = an Fachteam weitergeleitet.
-- Keine echten Personen, Firmen oder E-Mail-Adressen außer den mitgegebenen.
-- Gib für jedes Ticket die vorgegebene id unverändert zurück."""
+SYSTEM = """Du erzeugst Trainingsdaten: bereits gelöste Support-Tickets für das Tool Flowboard.
+Jedes Ticket besteht aus zwei Texten von ZWEI VERSCHIEDENEN Personen:
+
+1. "body" = Nachricht des KUNDEN an den Support. Der Kunde schildert SEIN Problem oder
+   stellt SEINE Frage, in der Ich-Form, im angegebenen Tonfall. Er kennt die Lösung NICHT.
+   Er unterschreibt mit seinem eigenen Namen.
+2. "reply" = Antwort des SUPPORTS an den Kunden. Sie spricht den Kunden mit Namen an,
+   löst das Anliegen mit den Fakten aus dem Artikel und endet mit "Ihr Flowboard-Support"
+   (auf Englisch: "Your Flowboard Support"). Die Antwort ist KEINE Kopie der Kundennachricht.
+
+Regeln:
+- Fakten (Preise, Fristen, Funktionen, Pläne) NUR aus dem mitgegebenen Artikel und den
+  Kundendaten. Nichts erfinden.
+- Sprache: Ist "sprache: Englisch" angegeben, sind body UND reply komplett auf Englisch.
+- "tippfehler: ja": 2-3 natürliche Tippfehler im body (nicht in der reply).
+- "zweites_anliegen: ja": der body enthält zusätzlich eine kurze, andere Frage.
+- Ausgang der reply: auto_resolve = Anliegen ist mit der Antwort gelöst;
+  needs_approval = ein Mitarbeiter prüft und gibt frei, keine feste Zusage;
+  escalate = an das zuständige Fachteam weitergeleitet.
+- "subject" = kurzer Betreff des Kunden.
+- Gib die vorgegebene id unverändert zurück."""
 
 
 @dataclass
@@ -159,13 +169,37 @@ def build_prompt(items: list[PlanItem], kb: dict[str, Article]) -> str:
     return "\n".join(parts)
 
 
-def validate(gen: GeneratedTicket) -> str | None:
+_STOPWORDS = {
+    "en": {"the", "and", "my", "to", "is", "i", "you", "please", "can", "it", "for", "with"},
+    "de": {"ich", "und", "nicht", "mein", "meine", "bitte", "ist", "die", "der", "zu", "mit",
+           "habe", "das", "wir", "sie"},
+}
+
+
+def _language_hits(text: str, lang: str) -> int:
+    words = {w.strip(".,!?:;()\"'").lower() for w in text.split()}
+    return len(words & _STOPWORDS[lang])
+
+
+def validate(gen: GeneratedTicket, item: PlanItem | None = None) -> str | None:
+    """Verwirft, was kleine Modelle typischerweise falsch machen (siehe Probelauf 1,5B)."""
+    body, reply = gen.body.strip(), gen.reply.strip()
     if len(gen.subject.strip()) < 3:
         return "Betreff zu kurz"
-    if not 40 <= len(gen.body.strip()) <= 2500:
-        return f"Ticketlänge {len(gen.body)}"
-    if not 40 <= len(gen.reply.strip()) <= 3000:
-        return f"Antwortlänge {len(gen.reply)}"
+    if not 40 <= len(body) <= 2500:
+        return f"Ticketlänge {len(body)}"
+    if not 40 <= len(reply) <= 3000:
+        return f"Antwortlänge {len(reply)}"
+    if difflib.SequenceMatcher(None, body.lower(), reply.lower()).ratio() > 0.6:
+        return "Antwort kopiert das Ticket"
+    if item is not None:
+        other = "de" if item.language == "en" else "en"
+        if _language_hits(body, item.language) < 2 or (
+                _language_hits(body, other) > _language_hits(body, item.language)):
+            return f"Ticket nicht in Sprache '{item.language}'"
+        closing = reply.splitlines()[-1].lower()  # Grußzeile, nicht die Anrede
+        if item.customer_name.lower() in closing and "flowboard" not in closing:
+            return "Antwort ist vom Kunden unterschrieben"
     return None
 
 
@@ -196,10 +230,12 @@ def generate(gw: Gateway, *, n: int = 500, batch_size: int = 2, workers: int = 1
                                      schema=TicketBatch, max_tokens=700 * len(items),
                                      timeout_s=timeout_s)
         by_id = {t.id: t for t in result.tickets}
+        if len(items) == 1 and len(result.tickets) == 1:  # ID-Tippfehler kleiner Modelle
+            by_id = {items[0].id: result.tickets[0]}
         written = 0
         for it in items:
             gen = by_id.get(it.id)
-            reason = "fehlt in der Antwort" if gen is None else validate(gen)
+            reason = "fehlt in der Antwort" if gen is None else validate(gen, it)
             if reason or gen is None:
                 rejected.append(f"{it.id}: {reason}")
                 continue
@@ -227,8 +263,8 @@ def generate(gw: Gateway, *, n: int = 500, batch_size: int = 2, workers: int = 1
 def main() -> int:
     load_dotenv()
     ap = argparse.ArgumentParser(description="Ticket-Historie generieren")
-    ap.add_argument("--n", type=int, default=500)
-    ap.add_argument("--batch", type=int, default=2, help="Tickets pro LLM-Aufruf")
+    ap.add_argument("--n", type=int, default=150)
+    ap.add_argument("--batch", type=int, default=1, help="Tickets pro LLM-Aufruf")
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--max-batches", type=int, default=None, help="z. B. 2 für einen Probelauf")
     ap.add_argument("--profile", default="offline", help="offline (lizard/Ollama) oder cloud")

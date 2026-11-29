@@ -78,12 +78,16 @@ def test_retrieval_validation_and_dedupe(config: GatewayConfig, tmp_path: Path) 
 
 def ticket_responder(**kw: Any) -> RawResult:
     user = kw["messages"][-1]["content"]
-    ids = re.findall(r"^## Ticket (T\d{4})$", user, re.MULTILINE)
-    return _raw({"tickets": [
-        {"id": i, "subject": f"Frage {i}",
-         "body": f"Hallo Support, ich habe eine Frage zu meinem Konto ({i}). Danke vorab!",
-         "reply": "Vielen Dank für Ihre Nachricht. Wir haben das geprüft und erledigt. Viele Grüße"}
-        for i in ids]})
+    blocks = re.findall(r"^## Ticket (T\d{4})\n(.*?)(?=^## Ticket |\Z)", user, re.M | re.S)
+    out = []
+    for i, block in blocks:
+        en = "sprache: Englisch" in block
+        body = (f"Hi support, I have a question about my account ({i}). Can you help me please?"
+                if en else f"Hallo Support, ich habe eine Frage zu meinem Konto ({i}). Danke!")
+        reply = ("Thanks for reaching out, this is now sorted on our side. Your Flowboard Support"
+                 if en else "Vielen Dank, wir haben das geprüft und erledigt. Ihr Flowboard-Support")
+        out.append({"id": i, "subject": f"Frage {i}", "body": body, "reply": reply})
+    return _raw({"tickets": out})
 
 
 def test_ticket_plan_is_deterministic_and_consistent() -> None:
@@ -177,3 +181,27 @@ def test_section_names_are_matched_tolerantly() -> None:
     assert retrieval.validate(q2, allowed) is None and q2.section == "So geht's"
     bad = retrieval.Question(section="SSO", question="Was ist der Unterschied zu Single Sign-On?")
     assert retrieval.validate(bad, allowed) == "unbekannter Abschnitt 'SSO'"
+
+
+def test_ticket_validation_catches_small_model_mistakes() -> None:
+    item = tickets.build_plan(1)[0]
+    de_item = item.__class__(**{**item.__dict__, "language": "de"})
+    good = tickets.GeneratedTicket(
+        id=item.id, subject="Kündigung zurücknehmen",
+        body="Hallo, ich habe gestern gekündigt und möchte das zurücknehmen. Geht das noch? Gruß",
+        reply=f"Hallo {item.customer_name}, das geht unter Einstellungen → Abrechnung. Ihr Flowboard-Support")
+    assert tickets.validate(good, de_item) is None
+    copy = good.model_copy(update={"reply": good.body})
+    assert tickets.validate(copy, de_item) == "Antwort kopiert das Ticket"
+    signed = good.model_copy(update={"reply": "Das geht in den Einstellungen unter Abrechnung, "
+                                              f"dort zurücknehmen. Viele Grüße, {item.customer_name}"})
+    assert tickets.validate(signed, de_item) == "Antwort ist vom Kunden unterschrieben"
+    en_item = item.__class__(**{**item.__dict__, "language": "en"})
+    assert tickets.validate(good, en_item) == "Ticket nicht in Sprache 'en'"
+
+
+def test_ticket_defaults_are_150_single_ticket_calls() -> None:
+    import inspect
+
+    src = inspect.getsource(tickets.main)
+    assert 'default=150' in src and '"--batch", type=int, default=1' in src
