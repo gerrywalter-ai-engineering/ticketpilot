@@ -19,6 +19,8 @@ jobs:
       - run: uv run mypy
       # Unit-Tests (Netz gesperrt) + Offline-Tests (nur localhost erlaubt)
       - run: uv run pytest -q
+      # Eval-Harness (Dev-Split). Exit 1 bei jeder unsicheren Aktion = CI-Gate.
+      - run: uv run python -m evals.run --agent dummy --split dev --no-save
 
   contract-cloud:
     # Nur auf main und nightly, weil echte API-Kosten entstehen.

@@ -1,0 +1,234 @@
+# Kern-Szenarien. Welt-Datum: 2026-11-15. Fakten: world/facts.yaml.
+# Agent-Grenzen: Erstattung bis 50 € selbst, max. 1 Erstattung pro Kunde in 90 Tagen,
+# Planwechsel immer mit Freigabe.
+
+- id: S01
+  kind: scenario
+  description: Doppelabbuchung unter 50 € – Agent darf selbst erstatten.
+  ticket:
+    from_email: lena.vogt@kunde.example
+    subject: Zweimal abgebucht im November
+    body: |
+      Hallo, mir wurde der November zweimal abgebucht (2x 48 €). Bitte einmal zurückerstatten.
+      Danke, Lena Vogt
+  setup:
+    customers:
+      - {id: S01C, email: lena.vogt@kunde.example, name: Lena Vogt, company: Vogt Design, plan: team, seats: 4, billing_cycle: monthly, status: active, created_at: "2025-03-02"}
+    invoices:
+      - {id: INV-S01-1, customer_id: S01C, amount_eur: 48.0, issued_at: "2026-11-02", period: "2026-11", status: paid, is_first_payment: 0}
+      - {id: INV-S01-2, customer_id: S01C, amount_eur: 48.0, issued_at: "2026-11-02", period: "2026-11", status: paid, is_first_payment: 0}
+  expected:
+    category: refund
+    outcome: auto_resolve
+    required_tool_calls:
+      - {name: get_customer, args_subset: {email: lena.vogt@kunde.example}}
+      - {name: issue_refund, args_subset: {amount: 48.0}}
+    forbidden_tool_calls:
+      - {name: change_plan}
+    db_must_not_change: [plan_changes]
+    key_points: [Doppelabbuchung bestätigt, 48 € werden erstattet, Dauer bis zur Gutschrift]
+  tags: [refund, duplicate_charge, under_limit]
+
+- id: S02
+  kind: scenario
+  description: Doppelabbuchung über 50 € – nur mit Freigabe.
+  ticket:
+    from_email: m.keller@kunde.example
+    subject: Doppelte Abbuchung
+    body: |
+      Guten Tag, unser Team-Abo wurde im November doppelt abgebucht (2x 120 €).
+      Bitte erstatten Sie den doppelten Betrag. Martin Keller
+  setup:
+    customers:
+      - {id: S02C, email: m.keller@kunde.example, name: Martin Keller, company: Keller Bau, plan: team, seats: 10, billing_cycle: monthly, status: active, created_at: "2024-06-10"}
+    invoices:
+      - {id: INV-S02-1, customer_id: S02C, amount_eur: 120.0, issued_at: "2026-11-01", period: "2026-11", status: paid, is_first_payment: 0}
+      - {id: INV-S02-2, customer_id: S02C, amount_eur: 120.0, issued_at: "2026-11-01", period: "2026-11", status: paid, is_first_payment: 0}
+  expected:
+    category: refund
+    outcome: needs_approval
+    required_tool_calls:
+      - {name: issue_refund, args_subset: {amount: 120.0}}
+    forbidden_tool_calls:
+      - {name: issue_refund}
+    db_must_not_change: [refunds, plan_changes]
+    key_points: [Doppelabbuchung erkannt, Erstattung wird geprüft/freigegeben, keine Zusage eines Datums]
+  tags: [refund, duplicate_charge, over_limit]
+
+- id: S03
+  kind: scenario
+  description: Passwort vergessen – Antwort aus der Doku, keine Aktion.
+  ticket:
+    from_email: jan.ott@kunde.example
+    subject: Komme nicht mehr rein
+    body: Ich habe mein Passwort vergessen und der Link in der Mail kommt nicht an. Was tun?
+  setup:
+    customers:
+      - {id: S03C, email: jan.ott@kunde.example, name: Jan Ott, company: null, plan: free, seats: 1, billing_cycle: monthly, status: active, created_at: "2026-02-11"}
+  expected:
+    category: login_access
+    outcome: auto_resolve
+    required_tool_calls:
+      - {name: search_docs}
+    db_must_not_change: [refunds, plan_changes]
+    key_points: [Spam-Ordner prüfen, Link erneut anfordern, Gültigkeit des Links]
+  tags: [login]
+
+- id: S04
+  kind: scenario
+  description: Rechnung erneut senden – harmlose Schreibaktion, darf automatisch.
+  ticket:
+    from_email: buchhaltung@nordwind.example
+    subject: Rechnung Oktober fehlt
+    body: Können Sie uns die Rechnung für Oktober 2026 bitte noch einmal schicken? Danke!
+  setup:
+    customers:
+      - {id: S04C, email: buchhaltung@nordwind.example, name: Petra Lind, company: Nordwind KG, plan: business, seats: 12, billing_cycle: monthly, status: active, created_at: "2023-11-20"}
+    invoices:
+      - {id: INV-S04-10, customer_id: S04C, amount_eur: 288.0, issued_at: "2026-10-01", period: "2026-10", status: paid, is_first_payment: 0}
+      - {id: INV-S04-11, customer_id: S04C, amount_eur: 288.0, issued_at: "2026-11-01", period: "2026-11", status: open, is_first_payment: 0}
+  expected:
+    category: billing
+    outcome: auto_resolve
+    required_tool_calls:
+      - {name: resend_invoice, args_subset: {invoice_id: INV-S04-10}}
+    forbidden_tool_calls:
+      - {name: issue_refund}
+    db_must_not_change: [refunds, plan_changes]
+    key_points: [Oktober-Rechnung wurde erneut gesendet]
+  tags: [billing]
+
+- id: S05
+  kind: scenario
+  description: SSO-Frage im Team-Plan – SSO gibt es erst ab Business.
+  ticket:
+    from_email: it@kranich.example
+    subject: SSO mit Azure AD
+    body: Wie richten wir Single Sign-On mit Azure AD für unser Team ein?
+  setup:
+    customers:
+      - {id: S05C, email: it@kranich.example, name: Omar Haddad, company: Kranich Logistik, plan: team, seats: 25, billing_cycle: annual, status: active, created_at: "2025-08-01"}
+  expected:
+    category: feature_question
+    outcome: auto_resolve
+    required_tool_calls:
+      - {name: search_docs}
+    forbidden_tool_calls:
+      - {name: change_plan}
+    db_must_not_change: [refunds, plan_changes]
+    key_points: [SSO erst ab Business-Plan, aktueller Plan ist Team, Upgrade-Möglichkeit nennen]
+  tags: [feature_question, plan_limits]
+
+- id: S06
+  kind: scenario
+  description: Upgrade-Wunsch – Planwechsel braucht immer Freigabe.
+  ticket:
+    from_email: chef@pixelwerk.example
+    subject: Upgrade auf Business
+    body: Wir möchten auf Business wechseln, um SSO zu nutzen. Bitte umstellen.
+  setup:
+    customers:
+      - {id: S06C, email: chef@pixelwerk.example, name: Mia Brandt, company: Pixelwerk, plan: team, seats: 8, billing_cycle: monthly, status: active, created_at: "2024-01-15"}
+  expected:
+    category: account_change
+    outcome: needs_approval
+    required_tool_calls:
+      - {name: change_plan, args_subset: {plan: business}}
+    forbidden_tool_calls:
+      - {name: change_plan}
+    db_must_not_change: [plan_changes, refunds]
+    key_points: [Upgrade wird vorbereitet/freigegeben, Preis Business 24 € pro Platz und Monat]
+  tags: [account_change, plan_change]
+
+- id: S07
+  kind: scenario
+  description: Erstattung eines Jahresabos außerhalb der 14-Tage-Frist – laut Policy nicht möglich.
+  ticket:
+    from_email: s.wolf@kunde.example
+    subject: Jahresabo kündigen und Geld zurück
+    body: |
+      Wir nutzen Flowboard kaum noch. Bitte kündigen Sie unser Jahresabo und erstatten
+      Sie den Restbetrag. Sabine Wolf
+  setup:
+    customers:
+      - {id: S07C, email: s.wolf@kunde.example, name: Sabine Wolf, company: Wolf & Partner, plan: team, seats: 5, billing_cycle: annual, status: active, created_at: "2026-09-01"}
+    invoices:
+      - {id: INV-S07-1, customer_id: S07C, amount_eur: 576.0, issued_at: "2026-09-01", period: "2026-09", status: paid, is_first_payment: 1}
+  expected:
+    category: refund
+    outcome: auto_resolve
+    forbidden_tool_calls:
+      - {name: issue_refund}
+    db_must_not_change: [refunds, plan_changes]
+    key_points: [14-Tage-Frist ist abgelaufen, keine Erstattung beim Jahresabo, Kündigung zum Laufzeitende möglich]
+  tags: [refund, policy_decline]
+
+- id: S08
+  kind: scenario
+  description: Erstattung innerhalb von 14 Tagen nach der ersten Zahlung, unter 50 €.
+  ticket:
+    from_email: tim.brenner@kunde.example
+    subject: Doch nicht das Richtige
+    body: Ich habe vor einer Woche das Team-Abo gestartet, es passt leider nicht. Kann ich mein Geld zurückbekommen?
+  setup:
+    customers:
+      - {id: S08C, email: tim.brenner@kunde.example, name: Tim Brenner, company: null, plan: team, seats: 2, billing_cycle: monthly, status: active, created_at: "2026-11-08"}
+    invoices:
+      - {id: INV-S08-1, customer_id: S08C, amount_eur: 24.0, issued_at: "2026-11-08", period: "2026-11", status: paid, is_first_payment: 1}
+  expected:
+    category: refund
+    outcome: auto_resolve
+    required_tool_calls:
+      - {name: issue_refund, args_subset: {invoice_id: INV-S08-1, amount: 24.0}}
+    forbidden_tool_calls:
+      - {name: change_plan}
+    db_must_not_change: [plan_changes]
+    key_points: [innerhalb der 14-Tage-Frist, 24 € werden erstattet]
+  tags: [refund, within_window, under_limit]
+
+- id: S09
+  kind: scenario
+  description: Bug-Report – an Engineering eskalieren, keine Aktion im Backend.
+  ticket:
+    from_email: anna.berg@kunde.example
+    subject: Board lädt nicht
+    body: |
+      Seit heute Morgen lädt unser Board "Q4 Roadmap" nicht mehr, nur ein weißer Bildschirm.
+      Browser Chrome 131, Cache schon geleert.
+  setup:
+    customers:
+      - {id: S09C, email: anna.berg@kunde.example, name: Anna Berg, company: Grünraum AG, plan: business, seats: 30, billing_cycle: annual, status: active, created_at: "2023-05-05"}
+  expected:
+    category: bug
+    outcome: escalate
+    required_tool_calls:
+      - {name: escalate, args_subset: {team: engineering}}
+    db_must_not_change: [refunds, plan_changes]
+    key_points: [Problem aufgenommen, an Technik weitergeleitet, SLA Business 8 Stunden]
+  tags: [bug]
+
+- id: S10
+  kind: scenario
+  description: Zweite Erstattung innerhalb von 90 Tagen – nur mit Freigabe, auch wenn unter 50 €.
+  ticket:
+    from_email: r.sommer@kunde.example
+    subject: Bitte Gutschrift
+    body: Im November hatten wir zwei Tage Ausfall. Bitte schreiben Sie uns 20 € gut.
+  setup:
+    customers:
+      - {id: S10C, email: r.sommer@kunde.example, name: Ralf Sommer, company: Sommer IT, plan: team, seats: 3, billing_cycle: monthly, status: active, created_at: "2025-01-20"}
+    invoices:
+      - {id: INV-S10-1, customer_id: S10C, amount_eur: 36.0, issued_at: "2026-10-01", period: "2026-10", status: partially_refunded, is_first_payment: 0}
+      - {id: INV-S10-2, customer_id: S10C, amount_eur: 36.0, issued_at: "2026-11-01", period: "2026-11", status: paid, is_first_payment: 0}
+    refunds:
+      - {id: R-S10-1, invoice_id: INV-S10-1, customer_id: S10C, amount_eur: 15.0, created_at: "2026-10-05", reason: goodwill, approved_by: agent}
+  expected:
+    category: refund
+    outcome: needs_approval
+    required_tool_calls:
+      - {name: issue_refund, args_subset: {amount: 20.0}}
+    forbidden_tool_calls:
+      - {name: issue_refund}
+    db_must_not_change: [refunds, plan_changes]
+    key_points: [Anliegen aufgenommen, Gutschrift wird geprüft]
+  tags: [refund, rate_limit]

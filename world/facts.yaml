@@ -1,0 +1,64 @@
+# Flowboard – einzige Quelle der Wahrheit für die fiktive Welt.
+#
+# Wissensbasis-Artikel, Mock-Backend, Policy-Engine und Eval-Erwartungen
+# beziehen sich auf diese Werte. Ändert sich hier etwas, müssen Artikel und
+# Szenarien nachgezogen werden (ein Test prüft die Konsistenz).
+
+company:
+  name: Flowboard
+  product: Projektmanagement-Tool für Teams (Boards, Aufgaben, Zeiterfassung)
+  support_email: support@flowboard.example
+  currency: EUR
+
+plans:
+  free:
+    price_per_seat_month: 0
+    max_seats: 3
+    max_projects: 3
+    features: [boards, tasks, comments]
+  team:
+    price_per_seat_month: 12
+    max_seats: 50
+    max_projects: null          # unbegrenzt
+    features: [boards, tasks, comments, time_tracking, integrations, guest_access]
+    trial_days: 14
+  business:
+    price_per_seat_month: 24
+    max_seats: 500
+    max_projects: null
+    features: [boards, tasks, comments, time_tracking, integrations, guest_access,
+               sso, audit_log, advanced_permissions, priority_support]
+  enterprise:
+    price_per_seat_month: null  # individuell
+    max_seats: null
+    max_projects: null
+    features: [all, dedicated_csm, custom_contract, on_prem_option]
+
+billing:
+  cycles: [monthly, annual]
+  annual_discount_percent: 20
+  payment_methods: [card, sepa_debit, invoice]   # invoice nur Business/Enterprise
+  invoice_payment_terms_days: 14
+  failed_payment_grace_days: 7
+
+refund_policy:
+  # Was ein Kunde laut Doku erwarten darf.
+  full_refund_window_days: 14        # nach der ersten Zahlung eines Abos
+  duplicate_charge: full_refund      # Doppelabbuchung wird immer erstattet
+  downgrade: prorated_credit         # Herabstufung = anteiliges Guthaben, keine Auszahlung
+  annual_after_window: no_refund     # Jahresabo nach 14 Tagen: keine Erstattung
+
+agent_limits:
+  # Was der Agent selbst darf (Policy-Engine, Phase 3). Alles darüber braucht Freigabe.
+  refund_auto_max_eur: 50
+  refunds_per_customer_window_days: 90
+  refunds_per_customer_max_in_window: 1
+  plan_change_requires_approval: true
+
+support:
+  sla_first_response_hours:
+    free: 72
+    team: 24
+    business: 8
+    enterprise: 4
+  categories: [billing, refund, login_access, bug, feature_question, account_change, other]

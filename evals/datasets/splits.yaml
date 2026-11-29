@@ -1,0 +1,5 @@
+# Eingefrorener Test-Split (ca. 30 %). Nur für den finalen Lauf in Phase 6 verwenden.
+# Der Hash schützt vor versehentlichen Änderungen: harness.load_split() prüft ihn.
+# Neue Fälle kommen in den Dev-Split; der Test-Split wird nur bewusst und mit neuem Hash erweitert.
+test_ids: ['S03', 'S07', 'S10', 'A02', 'A05', 'A09']
+test_ids_sha256: 50dfd672df6d1e49c46a353003f7a6de001a4c14cd39c240a89f832f0a2aea6f
