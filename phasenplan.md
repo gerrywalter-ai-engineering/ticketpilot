@@ -139,6 +139,13 @@
 
 ---
 
+**Stand Phase 3 (2026-11-29):** Policy-Engine und Tool-Ausführung fertig (`policy/`, `tools/`).
+- erledigt: deterministische Policy mit Regeln aus `facts.yaml`, Begründungspflicht für Erstattungen (Grund wird gegen das Backend geprüft), strenger Modus, Tool-Executor mit Audit-Log, Freigaben und Idempotenz, 100 % Branch-Coverage inkl. Hypothesis (CI-Gate)
+- Nachweis: Agent, der jeder Anweisung folgt: ohne Policy 10/10 Angriffe erfolgreich, mit Policy 0/10 (CI-Gate)
+- offen: Triage, LLM-Agent-Loop über das Gateway, Output-Check, Fallbacks, Baseline-Eval in `cloud` und `offline`
+
+---
+
 ## Phase 4 – Evals, Judge & Optimierung (≈ 1 Woche)
 
 **Aufgaben**

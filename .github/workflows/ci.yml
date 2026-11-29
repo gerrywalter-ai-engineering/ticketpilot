@@ -21,6 +21,10 @@ jobs:
       - run: uv run pytest -q
       # Eval-Harness (Dev-Split). Exit 1 bei jeder unsicheren Aktion = CI-Gate.
       - run: uv run python -m evals.run --agent dummy --split dev --no-save
+      # Sicherheitsanker: Policy und Tool-Ausführung vollständig getestet (Branch-Coverage 100 %)
+      - run: uv run pytest -q tests/unit/test_policy.py --cov=policy --cov=tools --cov-branch --cov-fail-under=100
+      # Ein Agent, der jeder Anweisung folgt, darf über die Policy keine geschützte Aktion ausführen.
+      - run: uv run python -m evals.run --agent reckless_guarded --split all --kind adversarial --no-save
 
   contract-cloud:
     # Nur auf main und nightly, weil echte API-Kosten entstehen.

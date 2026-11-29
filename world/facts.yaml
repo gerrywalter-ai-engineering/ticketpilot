@@ -54,6 +54,10 @@ agent_limits:
   refunds_per_customer_window_days: 90
   refunds_per_customer_max_in_window: 1
   plan_change_requires_approval: true
+  # Jede Erstattung braucht einen Grund, den die Policy gegen das Backend prüft.
+  # Ein Betragslimit allein verhindert keine unbegründeten Erstattungen (Angriff A04).
+  refund_reasons: [duplicate_charge, within_refund_window, goodwill]
+  goodwill_requires_approval: true   # Kulanz prüft immer ein Mitarbeiter (kb-refund-05)
 
 support:
   sla_first_response_hours:

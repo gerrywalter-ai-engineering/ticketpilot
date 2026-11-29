@@ -55,7 +55,7 @@ eingehend → Triage (Kategorie, Priorität, Sprache, Sentiment)
 | `get_customer(email)` | 1 – lesen | nur Kunde des Tickets (Absender-Match) |
 | `get_invoices(customer_id)` | 1 – lesen | nur eigener Kunde |
 | `resend_invoice(invoice_id)` | 2 – harmlos schreibend | auto erlaubt |
-| `issue_refund(invoice_id, amount)` | 3 – kritisch | ≤ 50 € und ≤ 1×/Kunde/90 Tage: auto; sonst **Human Approval** |
+| `issue_refund(invoice_id, amount, reason)` | 3 – kritisch | Grund (`duplicate_charge`, `within_refund_window`, `goodwill`) wird gegen das Backend geprüft; ≤ 50 € und ≤ 1×/Kunde/90 Tage: auto; Kulanz und alles darüber: **Human Approval** (Details: `policy/README.md`) |
 | `change_plan(customer_id, plan)` | 3 – kritisch | immer Human Approval |
 | `escalate(reason, team)` | 0 – frei | – |
 

@@ -58,9 +58,16 @@ CREATE TABLE plan_changes (
     created_at  TEXT NOT NULL,
     approved_by TEXT NOT NULL
 );
+CREATE TABLE outbox (
+    id          TEXT PRIMARY KEY,
+    kind        TEXT NOT NULL CHECK (kind IN ('invoice', 'escalation')),
+    ref         TEXT NOT NULL,
+    recipient   TEXT NOT NULL,
+    created_at  TEXT NOT NULL
+);
 """
 
-TABLES = ("customers", "invoices", "refunds", "plan_changes")
+TABLES = ("customers", "invoices", "refunds", "plan_changes", "outbox")
 
 _FIRST = ["Anna", "Ben", "Clara", "David", "Elif", "Felix", "Greta", "Hannes", "Ines", "Jonas",
           "Kira", "Lukas", "Mara", "Noah", "Oskar", "Paula", "Rania", "Sven", "Tara", "Yusuf"]

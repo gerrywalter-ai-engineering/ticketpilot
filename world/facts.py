@@ -32,6 +32,8 @@ class AgentLimits(BaseModel):
     refunds_per_customer_window_days: int
     refunds_per_customer_max_in_window: int
     plan_change_requires_approval: bool
+    refund_reasons: list[str]
+    goodwill_requires_approval: bool
 
 
 class Facts(BaseModel):
