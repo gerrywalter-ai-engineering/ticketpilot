@@ -16,17 +16,23 @@ def _source() -> str:
 
 def test_notebook_uses_kaggle_profile_and_local_vllm() -> None:
     src = _source()
-    assert "git clone" in src and "gerrywalter-ai-engineering/ticketpilot.git" in src
-    assert "--profile kaggle" in src
-    assert "--host\", \"127.0.0.1\"" in src  # vLLM nur auf localhost
-    assert "--tensor-parallel-size\", \"2\"" in src and "\"--dtype\", \"half\"" in src
-    assert "vllm==" in src  # Version gepinnt
-    assert "transformers>=4.45.2,<4.48" in src  # sonst bricht der Tokenizer (Lauf 2026-11-30)
-    # Kaggle nutzt Python 3.13, vLLM bekommt eine eigene 3.12-Umgebung und wird sofort geprüft.
-    assert "--python 3.12" in src and "[VLLM_PY, \"-m\", \"vllm.entrypoints" in src
-    assert "vLLM-Installation fehlgeschlagen" in src
-    assert "sys.executable, \"-m\", \"vllm" not in src
+    assert "gerrywalter-ai-engineering/ticketpilot.git" in src
+    assert '"--profile", "kaggle"' in src
+    assert '"--host", "127.0.0.1"' in src  # vLLM nur auf localhost
+    assert '"--tensor-parallel-size", "2"' in src and '"--dtype", "half"' in src
     assert "/kaggle/working/history.jsonl" in src
+
+
+def test_notebook_install_lessons_are_kept() -> None:
+    src = _source()
+    # Kaggle nutzt Python 3.13: vLLM in eigener 3.12-Umgebung, sofort geprüft
+    assert "--python 3.12" in src and "vLLM-Installation fehlgeschlagen" in src
+    # transformers mitpinnen, sonst bricht der Tokenizer (Lauf 2026-11-30)
+    assert '"vllm==0.6.6.post1" "transformers>=4.45.2,<4.48"' in src
+    # Arbeitsdateien in /tmp, damit die Ausgabe klein bleibt (Download wurde sonst gedrosselt)
+    assert 'WORK = "/tmp/tp"' in src and "git clone" in src and "{REPO}" in src
+    # Bei Fehlern das vLLM-Log in die Notebook-Ausgabe schreiben
+    assert "vllm_log_tail" in src
 
 
 def test_kernel_metadata_is_private_with_gpu() -> None:

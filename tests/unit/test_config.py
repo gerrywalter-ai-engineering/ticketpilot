@@ -115,4 +115,4 @@ def test_kaggle_profile_is_local_vllm_only(config: GatewayConfig) -> None:
     assert prof.offline
     for chain in prof.roles.values():
         assert [config.models[k].provider for k in chain] == ["vllm"]
-    assert config.models["vllm-qwen14b"].structured == "json_schema"
+    assert config.models["vllm-qwen14b"].structured == "json_object"  # siehe models.yaml

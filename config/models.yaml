@@ -158,7 +158,9 @@ models:
     model: Qwen/Qwen2.5-14B-Instruct-AWQ
     model_env: VLLM_MODEL
     supports_tools: false          # erst mit --enable-auto-tool-choice; für Generierung unnötig
-    structured: json_schema        # Guided Decoding: Format garantiert
+    # json_object statt json_schema: Guided Decoding in vLLM 0.6.6 ist bei verschachtelten
+    # Schemas ($ref) fehleranfällig. Schema steht im Prompt, Pydantic prüft, Reparatur-Retry.
+    structured: json_object
     context_window: 8192
 
 profiles:

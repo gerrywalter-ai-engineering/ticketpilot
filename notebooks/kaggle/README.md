@@ -9,7 +9,9 @@ ca. 30 GPU-Stunden pro Woche). Darauf läuft `Qwen2.5-14B-Instruct-AWQ` mit **vL
   keine offenen Ports, die Daten verlassen das Notebook nur als Ausgabe-Datei.
 - **Gleicher Code wie lokal:** Das Notebook klont dieses Repo und nutzt das Gateway-Profil `kaggle`
   (`config/models.yaml`, Anbieter `vllm`). Die Offline-Garantie des Profils gilt auch hier.
-- **Format garantiert:** vLLM erzwingt `response_format: json_schema` per Guided Decoding.
+- **Format:** vLLM läuft im JSON-Modus (`json_object`), das Schema steht im Prompt, Pydantic prüft
+  streng mit Reparatur-Versuch. Guided Decoding (`json_schema`) ist in vLLM 0.6.6 bei verschachtelten
+  Schemas fehleranfällig und hat Lauf 3 vermutlich zum Absturz gebracht.
 - **Cache:** `--out` ist zugleich Cache. Bricht die Sitzung ab, macht ein neuer Lauf dort weiter.
 
 ## Variante A: im Browser
@@ -30,6 +32,8 @@ Hinweis: Der Wert `machine_shape` (`NvidiaTeslaT4` = 2x T4) hängt von der CLI-V
 die GPU nach dem Push im Browser prüfen.
 
 ## Bekannte Grenzen
+- Arbeitsdateien (Repo, Umgebungen) liegen in `/tmp`; in der Ausgabe nur `history.jsonl` und
+  `vllm.log`. Mit dem Repo in `/kaggle/working` wurde der Ausgabe-Download gedrosselt.
 - **Kaggle nutzt Python 3.13** (Stand 2026-11-29). Für 3.13 gibt es die von vLLM benötigten
   torch/torchvision-Versionen nicht. Erster Lauf scheiterte daran (`torchvision==0.20.1` nicht
   installierbar). Deshalb bekommt vLLM eine eigene Umgebung mit Python 3.12 unter `/tmp`, und das
