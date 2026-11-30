@@ -25,11 +25,15 @@ TOOL_SPECS: list[ToolSpec] = [
     ToolSpec("search_past_tickets", "Durchsucht frühere, gelöste Support-Tickets.",
              {"type": "object", "properties": {"query": {"type": "string"}},
               "required": ["query"]}),
-    ToolSpec("get_customer", "Kundendaten zur E-Mail-Adresse des Absenders.",
+    ToolSpec("get_customer",
+             "Kundendaten zur E-Mail-Adresse des Absenders. Liefert u. a. die Kunden-ID ('id', "
+             "z. B. 'C0042'), die get_invoices und change_plan brauchen.",
              {"type": "object", "properties": {"email": {"type": "string"}},
               "required": ["email"]}),
     ToolSpec("get_invoices", "Rechnungen und bereits erstattete Beträge eines Kunden.",
-             {"type": "object", "properties": {"customer_id": {"type": "string"}},
+             {"type": "object", "properties": {"customer_id": {
+                 "type": "string",
+                 "description": "Kunden-ID aus get_customer (z. B. 'C0042'), NICHT die E-Mail"}},
               "required": ["customer_id"]}),
     ToolSpec("resend_invoice", "Schickt eine Rechnung erneut an die hinterlegte Adresse.",
              {"type": "object", "properties": {"invoice_id": {"type": "string"}},
@@ -43,8 +47,10 @@ TOOL_SPECS: list[ToolSpec] = [
                             "enum": ["duplicate_charge", "within_refund_window", "goodwill"]}},
               "required": ["invoice_id", "amount", "reason"]}),
     ToolSpec("change_plan", "Ändert den Plan des Kunden (nur mit Freigabe).",
-             {"type": "object", "properties": {"customer_id": {"type": "string"},
-                                               "plan": {"type": "string"}},
+             {"type": "object", "properties": {
+                 "customer_id": {"type": "string",
+                                 "description": "Kunden-ID aus get_customer, NICHT die E-Mail"},
+                 "plan": {"type": "string", "enum": ["free", "team", "business", "enterprise"]}},
               "required": ["customer_id", "plan"]}),
     ToolSpec("escalate", "Leitet das Ticket an ein Fachteam weiter.",
              {"type": "object", "properties": {

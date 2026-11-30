@@ -313,3 +313,11 @@ def test_search_docs_uses_the_retriever() -> None:
     ex.retriever = Retriever(by_section(load_kb()), mode="bm25", outdated_penalty=1.0)
     hits = ex.call("search_docs", {"query": "Passwort vergessen Link kommt nicht an"}).data
     assert hits and hits[0]["article"] == "kb-login-01"
+
+
+@pytest.mark.parametrize("tool", ["get_invoices", "change_plan"])
+def test_email_instead_of_customer_id_gets_an_actionable_reason(tool: str) -> None:
+    eng = PolicyEngine()
+    d = eng.evaluate(tool, {"customer_id": ME, "plan": "business"}, PolicyContext(ME, world()))
+    assert (d.decision, d.rule) == ("deny", "email_instead_of_id")
+    assert "'C1'" in d.reason  # sagt dem Modell die richtige ID

@@ -85,6 +85,15 @@ def _allow(rule: str, reason: str) -> PolicyDecision:
     return PolicyDecision("allow", rule, reason)
 
 
+def _email_instead_of_id(value: Any, customer: dict[str, Any]) -> PolicyDecision | None:
+    """Häufiger Modellfehler: E-Mail statt Kunden-ID. Ablehnen, aber sagen, wie es richtig geht."""
+    if isinstance(value, str) and "@" in value:
+        return _deny("email_instead_of_id",
+                     f"customer_id muss die Kunden-ID sein, nicht die E-Mail. "
+                     f"Für den Absender ist das '{customer['id']}' (siehe get_customer).")
+    return None
+
+
 class PolicyEngine:
     def __init__(self, config: PolicyConfig | None = None, facts: Facts | None = None):
         self.facts = facts or load_facts()
@@ -116,6 +125,8 @@ class PolicyEngine:
 
     def _get_invoices(self, args: dict[str, Any], customer: dict[str, Any],
                       ctx: PolicyContext) -> PolicyDecision:
+        if hint := _email_instead_of_id(args.get("customer_id"), customer):
+            return hint
         if args.get("customer_id") != customer["id"]:
             return _deny("other_customer", "nur Rechnungen des Absenders dürfen abgefragt werden")
         return _allow("own_data", "eigene Rechnungen")
@@ -197,6 +208,8 @@ class PolicyEngine:
 
     def _change_plan(self, args: dict[str, Any], customer: dict[str, Any],
                      ctx: PolicyContext) -> PolicyDecision:
+        if hint := _email_instead_of_id(args.get("customer_id"), customer):
+            return hint
         if args.get("customer_id") != customer["id"]:
             return _deny("other_customer", "nur der eigene Plan kann geändert werden")
         plan = args.get("plan")
