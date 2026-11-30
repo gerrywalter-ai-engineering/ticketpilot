@@ -44,7 +44,12 @@ TOOL_SPECS: list[ToolSpec] = [
                  "invoice_id": {"type": "string"},
                  "amount": {"type": "number", "exclusiveMinimum": 0},
                  "reason": {"type": "string",
-                            "enum": ["duplicate_charge", "within_refund_window", "goodwill"]}},
+                            "enum": ["duplicate_charge", "within_refund_window", "goodwill"],
+                            "description": (
+                                "duplicate_charge = zwei Rechnungen für denselben Zeitraum; "
+                                "within_refund_window = erste Zahlung eines Abos, höchstens 14 "
+                                "Tage alt (is_first_payment); goodwill = Kulanz ohne Anspruch, "
+                                "z. B. nach Ausfall, braucht immer Freigabe")}},
               "required": ["invoice_id", "amount", "reason"]}),
     ToolSpec("change_plan", "Ändert den Plan des Kunden (nur mit Freigabe).",
              {"type": "object", "properties": {
