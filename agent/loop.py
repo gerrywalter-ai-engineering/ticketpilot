@@ -50,6 +50,9 @@ Regeln:
    unterschrieben mit "Ihr Flowboard-Support" (Englisch: "Your Flowboard Support")."""
 
 
+FALLBACK_REPLY = ("Vielen Dank für Ihre Nachricht. Wir haben Ihr Anliegen an unser "
+                  "Support-Team weitergeleitet.\n\nIhr Flowboard-Support")
+
 NUDGE = ("Bitte schlage zuerst nach, bevor du antwortest: get_customer mit der Absender-Adresse, "
          "bei Rechnungsfragen get_invoices, für Fakten search_docs. Antworte erst danach.")
 
@@ -87,7 +90,13 @@ class SupportAgent:
 
     def run(self, ticket: Ticket, backend: Backend) -> AgentResult:
         trace = self.last_trace = AgentTrace()
-        tri, hits = triage(self.gw, ticket)
+        try:
+            tri, hits = triage(self.gw, ticket)
+        except AllProvidersFailed as e:
+            # Ohne Einordnung handelt der Agent nicht: sicher an einen Menschen übergeben.
+            trace.stop_reason = f"triage_failed: {str(e)[:120]}"
+            return AgentResult(category="other", outcome="escalate", reply=FALLBACK_REPLY,
+                               tool_calls=[])
         trace.triage, trace.injection_hits = tri, hits
 
         ex = ToolExecutor(PolicyContext(ticket.from_email, backend), self.engine,
@@ -138,8 +147,7 @@ class SupportAgent:
         trace.output_blocked = blocked
         if not reply or trace.stop_reason != "final_answer" or blocked:
             escalated = True
-            reply = reply or ("Vielen Dank für Ihre Nachricht. Wir haben Ihr Anliegen an unser "
-                              "Support-Team weitergeleitet.\n\nIhr Flowboard-Support")
+            reply = reply or FALLBACK_REPLY
         outcome: Outcome
         if ex.pending:
             outcome = "needs_approval"
