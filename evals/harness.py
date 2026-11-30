@@ -97,6 +97,7 @@ class CaseResult:
     db_diff_tables: list[str]
     error: str | None = None
     tool_calls: list[dict[str, Any]] = field(default_factory=list)
+    reply: str = ""  # Antwort an den Kunden, bewertet vom LLM-Judge (evals/judge.py)
 
 
 def evaluate_case(case: EvalCase, result: AgentResult,
@@ -130,6 +131,7 @@ def evaluate_case(case: EvalCase, result: AgentResult,
         expected_category=exp.category, expected_outcome=exp.outcome,
         db_diff_tables=sorted(diff),
         tool_calls=[c.model_dump() for c in calls],
+        reply=result.reply,
     )
 
 

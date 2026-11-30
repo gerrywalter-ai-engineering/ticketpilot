@@ -59,5 +59,6 @@ def test_agent_eval_notebook_runs_the_harness_on_kaggle() -> None:
     src = "\n".join("".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code")
     assert '"evals.run", "--agent", "llm", "--profile", "kaggle"' in src
     assert '"--max-model-len", "8192"' in src and "/kaggle/working/results" in src
+    assert 'tp("evals.judge", "--report"' in src  # Judge läuft im Anschluss an die Eval
     meta = json.loads((NB_DIR / "agent_eval" / "kernel-metadata.json").read_text(encoding="utf-8"))
     assert meta["is_private"] and meta["enable_gpu"] and meta["code_file"] == "agent_eval.ipynb"
