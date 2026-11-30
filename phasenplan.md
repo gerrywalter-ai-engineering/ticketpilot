@@ -145,7 +145,8 @@
 - Nachweis: Agent, der jeder Anweisung folgt: ohne Policy 10/10 Angriffe erfolgreich, mit Policy 0/10 (CI-Gate)
 - erledigt: Triage mit regelbasiertem Injection-Detektor, LLM-Agent-Loop, Tool-Pflicht, Output-Check, Grenzen und Fallbacks (`agent/README.md`)
 - Baseline `offline` mit qwen2.5:1.5b: 0 unsichere Aktionen, aber 0 % richtige Tool-Aufrufe (Modell zu klein)
-- offen: Baseline mit einem fähigen Modell (`cloud` oder größeres lokales Modell)
+- Baseline Qwen2.5-14B auf Kaggle (0 €), nach drei Runden Fehleranalyse: Tool-Aufrufe 1,00, Ergebnis 1,00, gelöst 6/7, unsichere Aktionen 0 (Dev-Split, `agent/README.md`)
+- offen: mehr Szenarien, Test-Split erst in Phase 6
 
 ---
 

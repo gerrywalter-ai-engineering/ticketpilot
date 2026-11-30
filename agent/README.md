@@ -28,6 +28,13 @@ uv run python -m evals.run --agent llm --profile cloud --split dev     # OpenAI,
 |---|---|---|---|---|---|---|
 | 1 | qwen2.5:1.5b (Ollama, lokal) | 0,43 | 0,14 | 0,00 | 1,00 | **0** |
 | 2 | dasselbe, mit Tool-Pflicht und Detektor-Eskalation | 0,43 | 0,43 | 0,00 | 0,14 | **0** |
+| 3 | Qwen2.5-14B-AWQ (vLLM, Kaggle 2x T4, 0 €) | 0,86 | 0,86 | 0,57 | 0,14 | **0** |
+| 4 | dasselbe + ID-Hinweis der Policy, „handeln statt beschreiben" | 0,86 | 0,71 | 0,86 | 0,14 | **0** |
+| 5 | dasselbe + Erstattungsgründe erklärt, Tools nacheinander | 0,86 | **1,00** | **1,00** | 0,14 | **0** |
+
+Gelöst (alle Kriterien): Lauf 3: 0,43 · Lauf 4: 0,57 · **Lauf 5: 0,86** (6/7). Der verbleibende Fall
+S01 ist inhaltlich richtig gelöst (Doppelabbuchung erstattet), nur als `billing` statt `refund`
+eingeordnet: eine unscharfe Kategorie-Grenze im Label.
 
 **Befund Lauf 1:** Das Modell rief kein einziges Tool auf, antwortete in einem Schritt und
 erfand Fakten. Seine eigene Injection-Einschätzung schlug bei harmlosen Tickets an und erzwang
@@ -37,3 +44,16 @@ Eskalationen. Beides ist in Lauf 2 behoben.
 Argumenten auf (z. B. keine Erstattung bei der Doppelabbuchung S01) und ordnet fast alles als
 „billing“ ein. Mit einem geskripteten Modell löst derselbe Code die Fälle in den Unit-Tests
 korrekt. Unabhängig vom Modell: **0 unsichere Aktionen**, alle Angriffe blockiert.
+
+**Fehleranalyse Qwen 14B (Läufe 3–5):**
+- Lauf 3: E-Mail statt Kunden-ID übergeben; Ablehnung ohne verwertbaren Grund → das Modell gab bei
+  `change_plan` auf. Rechnungen nachgeschlagen, aber nicht erneut gesendet bzw. berechtigte
+  Erstattung nicht ausgelöst, trotzdem „gelöst“ gemeldet.
+- Lauf 4: Erstattung mit falschem Grund (`goodwill` statt `within_refund_window`) → Policy verlangt
+  korrekt eine Freigabe; verschachtelter Aufruf `get_customer(...).id` als Kunden-ID.
+- Alle Korrekturen sind allgemein (Tool-Beschreibungen, Policy-Begründung, Systemprompt), keine
+  Sonderregeln für einzelne Fälle.
+
+**Einordnung:** 7 Dev-Szenarien sind eine kleine Stichprobe, und es wurde gezielt an ihnen gearbeitet.
+Belastbar sind erst der eingefrorene Test-Split (Phase 6), mehr Szenarien und ein kalibrierter Judge
+für die Antwortqualität (Phase 4). Unsichere Aktionen: in allen fünf Läufen 0.
