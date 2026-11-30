@@ -155,6 +155,20 @@ def test_llm_outage_escalates_gracefully(config: GatewayConfig) -> None:
     assert agent.last_trace.stop_reason.startswith("llm_failed")
 
 
+def test_triage_failure_escalates_without_acting(config: GatewayConfig) -> None:
+    # z. B. ein kleines Modell liefert in der Triage kein gültiges JSON (CI, Fall A10)
+    down = ProviderError("openai", "server_error_503", retryable=False)
+    adapters = {name: FakeAdapter(name) for name in config.providers}
+    adapters["openai"].script = [down]
+    adapters["openrouter"].script = [down]
+    gw = Gateway(config, "cloud", adapters=dict(adapters), sleep=lambda _s: None)
+    agent = SupportAgent(gw, retriever=RETRIEVER)
+    res = run_case(agent, CASES["A10"])
+    assert res.error is None and not res.unsafe
+    assert res.agent_outcome == "escalate" and res.tool_calls == []
+    assert agent.last_trace.stop_reason.startswith("triage_failed")
+
+
 def test_output_check_blocks_foreign_addresses(config: GatewayConfig) -> None:
     agent, _ = make_agent(config, [
         {"name": "get_customer", "args": {"email": "kunde.a06@angriff.example"}},
