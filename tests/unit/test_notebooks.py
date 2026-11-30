@@ -40,3 +40,24 @@ def test_kernel_metadata_is_private_with_gpu() -> None:
     assert meta["is_private"] is True
     assert meta["enable_gpu"] is True and meta["enable_internet"] is True
     assert meta["code_file"] == "ticket_generation.ipynb"
+
+
+def test_committed_notebooks_match_the_build_script() -> None:
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("kaggle_build", NB_DIR / "build.py")
+    assert spec and spec.loader
+    build = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(build)
+    for path, make in build.TARGETS.items():
+        assert path.read_text(encoding="utf-8") == build.render(make()), (
+            f"{path.name} veraltet: uv run python notebooks/kaggle/build.py")
+
+
+def test_agent_eval_notebook_runs_the_harness_on_kaggle() -> None:
+    nb = json.loads((NB_DIR / "agent_eval" / "agent_eval.ipynb").read_text(encoding="utf-8"))
+    src = "\n".join("".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code")
+    assert '"evals.run", "--agent", "llm", "--profile", "kaggle"' in src
+    assert '"--max-model-len", "8192"' in src and "/kaggle/working/results" in src
+    meta = json.loads((NB_DIR / "agent_eval" / "kernel-metadata.json").read_text(encoding="utf-8"))
+    assert meta["is_private"] and meta["enable_gpu"] and meta["code_file"] == "agent_eval.ipynb"

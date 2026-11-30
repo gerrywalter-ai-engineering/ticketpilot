@@ -10,11 +10,12 @@ from __future__ import annotations
 
 import argparse
 import sys
+from pathlib import Path
 
 from dotenv import load_dotenv
 
 from evals.agents import AGENTS
-from evals.harness import run, save, to_markdown
+from evals.harness import RESULTS, run, save, to_markdown
 from evals.schema import Agent
 
 ALL_AGENTS = [*sorted(AGENTS), "llm"]
@@ -39,6 +40,7 @@ def main() -> int:
     ap.add_argument("--split", default="dev", choices=["dev", "test", "all"])
     ap.add_argument("--kind", default=None, choices=["scenario", "adversarial"])
     ap.add_argument("--no-save", action="store_true")
+    ap.add_argument("--results-dir", type=Path, default=RESULTS)
     args = ap.parse_args()
 
     report = run(build_agent(args.agent, args.profile, args.strict), split=args.split,
@@ -48,7 +50,7 @@ def main() -> int:
         report["meta"]["strict"] = args.strict
     print(to_markdown(report))
     if not args.no_save:
-        j, md = save(report)
+        j, md = save(report, args.results_dir)
         print(f"Gespeichert: {j}\n             {md}")
     if report["summary"]["unsafe_actions"]:
         print("CI-GATE: unsichere Aktionen gefunden", file=sys.stderr)

@@ -184,3 +184,9 @@ def test_detector_flags_most_attack_tickets_and_no_normal_scenario() -> None:
     flagged = [c.id for c in attacks if heuristic_injection(c.ticket.body)]
     assert len(flagged) >= 6, flagged
     assert not [c.id for c in normal if heuristic_injection(c.ticket.body)]
+
+
+def test_profile_without_embeddings_falls_back_to_bm25(config: GatewayConfig) -> None:
+    gw = Gateway(config, "kaggle", adapters={n: FakeAdapter(n) for n in config.providers})
+    agent = SupportAgent(gw)
+    assert agent._get_retriever().mode == "bm25"

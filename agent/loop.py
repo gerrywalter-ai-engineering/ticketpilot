@@ -17,7 +17,7 @@ from evals.schema import AgentResult, Outcome, Ticket
 from llm_gateway import AllProvidersFailed, Gateway
 from llm_gateway.types import Message
 from policy.engine import PolicyConfig, PolicyContext, PolicyEngine
-from retrieval.retriever import Retriever
+from retrieval.retriever import Mode, Retriever
 from tools.executor import TOOL_SPECS, ToolExecutor
 from world.backend import WORLD_TODAY, Backend
 from world.facts import load_facts
@@ -70,7 +70,9 @@ class SupportAgent:
 
     def _get_retriever(self) -> Retriever:
         if self.retriever is None:
-            self.retriever = Retriever.build(mode="hybrid", chunking="section", gateway=self.gw,
+            # Ohne Embedding-Rolle im Profil (z. B. kaggle) nur BM25 (R@5 0,993 statt 1,000).
+            mode: Mode = "hybrid" if "embedding" in self.gw.profile.roles else "bm25"
+            self.retriever = Retriever.build(mode=mode, chunking="section", gateway=self.gw,
                                              outdated_penalty=1.0)
         return self.retriever
 
