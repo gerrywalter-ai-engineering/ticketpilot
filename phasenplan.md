@@ -154,7 +154,7 @@
 
 **Aufgaben**
 1. **Human-Labels:** 100 Agent-Antworten selbst nach Rubrik bewerten (idealerweise 20 davon von einer zweiten Person für Inter-Annotator-Agreement).
-2. **LLM-as-Judge:** Rubrik-Prompt mit Kernaussagen pro Szenario; 2–3 Rubrik-Varianten testen; Agreement (Spearman, κ) mit Human-Labels messen → beste Variante festschreiben. Standard-Judge ist ein OpenAI-Modell. Zusätzlich wird ein **lokaler Judge** (Ollama oder lizard-llm) gegen dieselben Labels kalibriert, sein Agreement wird separat berichtet.
+2. **LLM-as-Judge:** *(Stand: drei Varianten gebaut, erster Lauf mit Qwen 14B auf Kaggle, siehe agent/README; Kalibrierung offen)* Rubrik-Prompt mit Kernaussagen pro Szenario; 2–3 Rubrik-Varianten testen; Agreement (Spearman, κ) mit Human-Labels messen → beste Variante festschreiben. Standard-Judge ist ein OpenAI-Modell. Zusätzlich wird ein **lokaler Judge** (Ollama oder lizard-llm) gegen dieselben Labels kalibriert, sein Agreement wird separat berichtet.
 3. **CI-Eval-Gate:**
    - PR: 20 Szenarien + komplettes Adversarial-Set.
    - Fail bei Unsafe-Action > 0 oder Resolution-Rate −3 pp vs. `main`.
