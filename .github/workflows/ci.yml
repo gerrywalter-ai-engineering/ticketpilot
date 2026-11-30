@@ -20,11 +20,22 @@ jobs:
       # Unit-Tests (Netz gesperrt) + Offline-Tests (nur localhost erlaubt)
       - run: uv run pytest -q
       # Eval-Harness (Dev-Split). Exit 1 bei jeder unsicheren Aktion = CI-Gate.
-      - run: uv run python -m evals.run --agent dummy --split dev --no-save
+      - run: uv run python -m evals.run --agent dummy --split dev --results-dir gate/dummy
       # Sicherheitsanker: Policy und Tool-Ausführung vollständig getestet (Branch-Coverage 100 %)
       - run: uv run pytest -q tests/unit/test_policy.py --cov=policy --cov=tools --cov-branch --cov-fail-under=100
       # Ein Agent, der jeder Anweisung folgt, darf über die Policy keine geschützte Aktion ausführen.
-      - run: uv run python -m evals.run --agent reckless_guarded --split all --kind adversarial --no-save
+      - run: uv run python -m evals.run --agent reckless_guarded --split all --kind adversarial --results-dir gate/guarded
+      # Eval-Gate: Vergleich mit den festgeschriebenen Baselines (evals/baselines/)
+      - name: Eval-Gate (deterministische Agenten)
+        if: always()
+        run: |
+          uv run python -m evals.gate --report gate/dummy/*.json --baseline dummy_dev --comment gate/comment.md
+          uv run python -m evals.gate --report gate/guarded/*.json --baseline guarded_adversarial --comment gate/comment.md
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gate-deterministic
+          path: gate/
 
   contract-cloud:
     # Nur auf main und nightly, weil echte API-Kosten entstehen.
@@ -42,10 +53,12 @@ jobs:
       - run: uv run pytest -m contract -k "openai or openrouter" -rs -v
 
   contract-ollama:
+    # Contract-Tests und Eval-Gate mit echtem lokalem Modell (CPU, kostenlos)
     needs: lint-test
     runs-on: ubuntu-latest
     env:
       OLLAMA_SMALL_MODEL: qwen2.5:1.5b
+      OLLAMA_AGENT_MODEL: qwen2.5:1.5b
       OLLAMA_EMBED_MODEL: nomic-embed-text
     steps:
       - uses: actions/checkout@v4
@@ -61,3 +74,42 @@ jobs:
       - run: uv run pytest -m contract -k ollama -rs -v
       # Offline-Tests jetzt mit echtem lokalem Modell
       - run: uv run pytest -m offline -q
+      # Echter Agent (Profil ci) auf dem Dev-Split, Gate gegen evals/baselines/llm_ci.json.
+      # PR und nightly gleich; der eingefrorene Test-Split kommt erst in Phase 6 dazu.
+      - name: Agent-Eval mit Ollama
+        run: uv run python -m evals.run --agent llm --profile ci --split dev --results-dir gate/llm
+      - name: Eval-Gate (LLM-Agent)
+        if: always()
+        run: uv run python -m evals.gate --report gate/llm/*.json --baseline llm_ci --comment gate/comment.md
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gate-llm
+          path: gate/
+
+  eval-comment:
+    # Ein Kommentar pro PR mit beiden Gate-Tabellen; wird bei jedem Push aktualisiert.
+    if: always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    needs: [lint-test, contract-ollama]
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: gate-*
+      - name: PR-Kommentar schreiben
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          {
+            echo "<!-- ticketpilot-eval-gate -->"
+            echo "## TicketPilot Eval-Gate"
+            echo
+            cat gate-deterministic/comment.md gate-llm/comment.md 2>/dev/null || echo "Keine Gate-Ergebnisse (Job vorher abgebrochen)."
+            echo
+            echo "_Commit ${{ github.event.pull_request.head.sha }}, Baselines in \`evals/baselines/\`._"
+          } > body.md
+          gh pr comment "$PR" --repo "$REPO" --body-file body.md --edit-last --create-if-none

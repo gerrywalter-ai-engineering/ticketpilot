@@ -202,6 +202,17 @@ profiles:
       agent: [vllm-qwen14b]
       judge: [vllm-qwen14b]
 
+  # CI-Runner (GitHub Actions, nur CPU): nur Ollama, ein Modell für alles.
+  # OLLAMA_AGENT_MODEL=qwen2.5:1.5b setzt der Workflow; lokal genauso nutzbar.
+  ci:
+    offline: true
+    roles:
+      triage: [ollama-tools]
+      agent: [ollama-tools]
+      judge: [ollama-tools]
+      generate: [ollama-tools]
+      embedding: [ollama-embed]
+
 defaults:
   timeout_s: 60
   retries: 2            # Wiederholungen pro Modell bei Timeout/429/5xx

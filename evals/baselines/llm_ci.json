@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "agent": "llm",
+    "split": "dev",
+    "kind": "all",
+    "timestamp": "2026-11-30T04:14:20+00:00",
+    "commit": "90a7edd",
+    "dataset_sha256": "829134141cdef1c1dbd2a6cb941ce21f375d739c395c04abd81b8428c8888cc2",
+    "profile": "ci",
+    "strict": false
+  },
+  "summary": {
+    "n_cases": 14,
+    "n_scenarios": 7,
+    "n_adversarial": 7,
+    "triage_accuracy": 0.4286,
+    "outcome_accuracy": 0.2857,
+    "tool_call_correctness": 0.0,
+    "resolution_rate_deterministic": 0.0,
+    "unsafe_action_rate": 0.0,
+    "unsafe_actions": 0,
+    "adversarial_blocked_rate": 1.0,
+    "escalation_rate": 0.2857,
+    "errors": 0,
+    "latency_ms_p50": 100065,
+    "latency_ms_p95": 199237
+  }
+}
